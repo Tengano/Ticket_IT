@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('ten');
             $table->string('mo_ta')->nullable();
             $table->foreignId('truong_nhom_id')->nullable()->constrained('nguoi_dung')->nullOnDelete();
-            $table->string('chien_luoc_phan_cong', 32)->default('khop_ky_nang');
             $table->unsignedSmallInteger('dinh_muc')->default(20);
             $table->boolean('dang_hoat_dong')->default(true);
             $table->timestamps();

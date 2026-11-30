@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
         <h2 class="text-xl font-bold text-slate-900">Đăng nhập hệ thống</h2>
-        <p class="mt-1 text-sm text-slate-500">Sử dụng tài khoản nội bộ để gửi và theo dõi yêu cầu hỗ trợ IT.</p>
+        <p class="mt-1 text-sm text-slate-500">Sử dụng tài khoản nội bộ để gửi và theo dõi yêu cầu hỗ trợ.</p>
     </div>
 
     <x-auth-session-status class="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700" :status="session('status')" />

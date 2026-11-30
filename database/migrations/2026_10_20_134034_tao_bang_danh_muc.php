@@ -16,9 +16,7 @@ return new class extends Migration
             $table->foreignId('danh_muc_cha_id')->nullable()->constrained('danh_muc')->nullOnDelete();
             $table->string('ma', 64)->unique();
             $table->string('ten');
-            $table->string('mo_ta')->nullable();
             $table->foreignId('nhom_mac_dinh_id')->nullable()->constrained('nhom_xu_ly')->nullOnDelete();
-            $table->string('uu_tien_mac_dinh', 2)->nullable();
             $table->boolean('dang_hoat_dong')->default(true);
             $table->timestamps();
             $table->index(['danh_muc_cha_id', 'dang_hoat_dong']);

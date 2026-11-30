@@ -92,7 +92,6 @@ class DanhMucSeeder extends Seeder
                     'danh_muc_cha_id' => null,
                     'ten' => $danhMuc['ten'],
                     'nhom_mac_dinh_id' => $nhomXuLys[$danhMuc['nhom']] ?? null,
-                    'uu_tien_mac_dinh' => 'P3',
                     'dang_hoat_dong' => true,
                 ],
             );
@@ -104,7 +103,6 @@ class DanhMucSeeder extends Seeder
                         'danh_muc_cha_id' => $cha->id,
                         'ten' => $tenCon,
                         'nhom_mac_dinh_id' => $nhomXuLys[$danhMuc['nhom']] ?? null,
-                        'uu_tien_mac_dinh' => $maCon === 'network-down' ? 'P2' : 'P3',
                         'dang_hoat_dong' => true,
                     ],
                 );

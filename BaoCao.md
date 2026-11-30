@@ -1,54 +1,3 @@
-<div align="center">
-
-**TRƯỜNG ĐẠI HỌC VINH**
-
-**VIỆN KỸ THUẬT VÀ CÔNG NGHỆ**
-
-<br>
-
-# BÁO CÁO ĐỒ ÁN HỌC PHẦN
-
-## CÔNG NGHỆ PHẦN MỀM
-
-<br>
-
-# XÂY DỰNG HỆ THỐNG HỖ TRỢ IT NỘI BỘ
-
-## (TICKETIT)
-
-<br><br>
-
-**NHÓM:** [Điền số nhóm]
-
-**GIẢNG VIÊN HƯỚNG DẪN:** [Điền họ tên, học vị GVHD]
-
-**SINH VIÊN THỰC HIỆN:**
-
-| STT | Họ và tên | Mã số sinh viên | Ghi chú |
-|---:|---|---|---|
-| 1 | [Họ và tên sinh viên 1] | [MSSV] | [Nhóm trưởng / Thành viên] |
-| 2 | [Họ và tên sinh viên 2] | [MSSV] | [Thành viên] |
-| 3 | [Họ và tên sinh viên 3] | [MSSV] | [Thành viên] |
-
-<br><br>
-
-**Nghệ An, tháng 11 năm 2026**
-
-</div>
-
----
-
-> **Ghi chú sử dụng báo cáo**
->
-> - Báo cáo được trình bày theo cấu trúc mẫu đồ án học phần Công nghệ phần mềm (`Mau-CNPM.pdf`), đồng thời bổ sung các nội dung chuyên sâu phù hợp với dự án **TicketIT**.
-> - Các thông tin cá nhân như họ tên sinh viên, MSSV, nhóm, giảng viên hướng dẫn được để trong dấu `[...]` để người sử dụng tự điền.
-> - Các sơ đồ được viết bằng **Mermaid** để có thể hiển thị trực tiếp trên GitHub, GitLab, VS Code hoặc các trình đọc Markdown hỗ trợ Mermaid.
-> - Các vị trí `Hình 3.x` là nơi chèn ảnh chụp màn hình thực tế của hệ thống. Khi chuyển sang Word/PDF, có thể thay các khối ghi chú bằng ảnh chụp tương ứng.
-> - Nội dung phản ánh đúng phiên bản mã nguồn hiện tại của dự án: **Laravel 13.36, PHP 8.3.30, MySQL 8.4, Tailwind CSS 4.3, Alpine.js 3.17, Vite 8**.
-> - Tài khoản demo và mật khẩu mặc định được trình bày tại Phụ lục C.
-
----
-
 ## MỞ ĐẦU
 
 Trong bối cảnh chuyển đổi số diễn ra mạnh mẽ trong các trường học và doanh nghiệp, bộ phận công nghệ thông tin (IT) phải tiếp nhận và xử lý ngày càng nhiều yêu cầu hỗ trợ từ người dùng: sự cố máy tính, mạng, máy in, email, phần mềm nghiệp vụ, tài khoản, bảo mật… Các yêu cầu này thường được gửi qua nhiều kênh khác nhau như chat, điện thoại, email hoặc trao đổi trực tiếp. Việc tiếp nhận rời rạc khiến thông tin dễ bị thất lạc, khó theo dõi tiến độ, khó đo lường thời gian phản hồi và không có dữ liệu tổng hợp phục vụ cải tiến chất lượng dịch vụ.
@@ -137,13 +86,6 @@ Chúng em xin chân thành cảm ơn!
 | Bảng 3.8 | Ma trận kiểm thử tổng thể |
 | Bảng 3.9 | Đối chiếu yêu cầu chức năng với kết quả |
 | Bảng 3.10 | Hạn chế và hướng phát triển |
-| Bảng A.1 | Danh sách route chính của hệ thống |
-| Bảng C.1 | Tài khoản demo |
-| Bảng C.2 | Dữ liệu mẫu sau khi seed |
-| Bảng E.1 | Mã trạng thái phiếu |
-| Bảng E.2 | Mã mức ưu tiên |
-| Bảng E.3 | Danh mục sự cố hai cấp |
-| Bảng F.1 | Checklist kiểm thử chức năng |
 
 ## DANH MỤC TỪ VIẾT TẮT
 
@@ -254,14 +196,6 @@ Chúng em xin chân thành cảm ơn!
   - Hướng phát triển
   - Kết luận
 - **TÀI LIỆU THAM KHẢO**
-- **PHỤ LỤC**
-  - Phụ lục A. Danh sách route chính
-  - Phụ lục B. Cấu trúc thư mục mã nguồn
-  - Phụ lục C. Tài khoản demo và dữ liệu mẫu
-  - Phụ lục D. Hướng dẫn cài đặt và cấu hình
-  - Phụ lục E. Bảng mã trạng thái, ưu tiên và danh mục
-  - Phụ lục F. Checklist kiểm thử chức năng
-  - Phụ lục G. Gợi ý vị trí chèn ảnh chụp màn hình
 
 # CHƯƠNG 1. MÔ TẢ BÀI TOÁN
 
@@ -373,7 +307,7 @@ flowchart LR
 - Chưa có ứng dụng di động native; hệ thống chạy trên trình duyệt web responsive.
 - Chưa tích hợp trực tiếp với hệ thống ERP, LMS, email nội bộ hoặc Active Directory/SSO.
 - Chưa có module báo cáo – thống kê chuyên sâu; quyền `report.view` đã được khai báo nhưng giao diện báo cáo chưa triển khai.
-- Chưa tự động phân công theo tải công việc; chiến lược phân công đã có trong dữ liệu cấu hình nhưng thao tác phân công hiện do kỹ thuật viên/trưởng nhóm thực hiện.
+- Chưa tự động phân công theo tải công việc; thao tác phân công hiện do kỹ thuật viên/trưởng nhóm thực hiện thủ công.
 - Chưa có cơ chế tính vi phạm SLA theo giờ hành chính và tạm dừng khi chờ người dùng; các mốc thời gian và mục tiêu SLA đã được chuẩn bị trong enum.
 - Chưa có API public, real-time notification (WebSocket) hoặc đánh giá hài lòng sau khi đóng phiếu.
 - Chưa tích hợp quét virus cho tệp đính kèm; hệ thống chỉ kiểm tra định dạng và dung lượng.
@@ -421,8 +355,8 @@ Bảng 1.2 liệt kê các yêu cầu chức năng của hệ thống, mã hóa 
 | F14 | Thông báo | Thông báo trong ứng dụng và email khi tạo phiếu, phân công, đổi trạng thái, bình luận, đính kèm | Người liên quan | Trung bình |
 | F15 | Quản lý người dùng | Tạo, cập nhật, khóa/mở khóa, xóa tài khoản; gán vai trò, phòng ban, vị trí, nhóm | Admin | Cao |
 | F16 | Quản lý phòng ban, vị trí | CRUD phòng ban, vị trí; kiểm tra ràng buộc trước khi xóa | Admin | Trung bình |
-| F17 | Quản lý nhóm xử lý | CRUD nhóm; gán trưởng nhóm, thành viên, chiến lược phân công, định mức | Admin | Trung bình |
-| F18 | Quản lý danh mục sự cố | CRUD danh mục hai cấp; gán nhóm mặc định và ưu tiên mặc định | Admin | Trung bình |
+| F17 | Quản lý nhóm xử lý | CRUD nhóm; gán trưởng nhóm, thành viên, định mức | Admin | Trung bình |
+| F18 | Quản lý danh mục sự cố | CRUD danh mục hai cấp; gán nhóm xử lý mặc định | Admin | Trung bình |
 | F19 | Hồ sơ cá nhân | Cập nhật họ tên, email; đổi mật khẩu; xóa tài khoản có xác nhận mật khẩu | Người dùng | Trung bình |
 | F20 | Phân quyền | Kiểm soát quyền xem, tạo, sửa, phân công, đóng, mở lại, ghi chú, quản trị | Hệ thống | Cao |
 
@@ -451,7 +385,7 @@ Hệ thống cần quản lý các nhóm dữ liệu sau:
 
 - **Dữ liệu người dùng:** họ tên, email, mật khẩu đã hash, điện thoại, phòng ban, vị trí, trạng thái hoạt động, vai trò.
 - **Dữ liệu tổ chức:** phòng ban, vị trí/phòng làm việc, nhóm xử lý, thành viên nhóm, trưởng nhóm, định mức.
-- **Dữ liệu danh mục:** danh mục sự cố hai cấp, nhóm mặc định, mức ưu tiên mặc định, trạng thái hoạt động.
+- **Dữ liệu danh mục:** danh mục sự cố hai cấp, nhóm xử lý mặc định, trạng thái hoạt động.
 - **Dữ liệu phiếu:** mã phiếu, tiêu đề, mô tả, người yêu cầu, người xử lý, nhóm, danh mục, trạng thái, ưu tiên, ảnh hưởng, khẩn cấp, các mốc thời gian, số lần mở lại, điểm hài lòng (dự phòng).
 - **Dữ liệu trao đổi:** bình luận công khai, ghi chú nội bộ, tệp đính kèm, người tải lên, thời điểm.
 - **Dữ liệu lịch sử:** sự kiện phiếu, lịch sử trạng thái, người thực hiện, lý do, thời gian bắt đầu/kết thúc.
@@ -704,7 +638,6 @@ erDiagram
         string ten
         string mo_ta
         bigint truong_nhom_id FK
-        string chien_luoc_phan_cong
         int dinh_muc
         boolean dang_hoat_dong
     }
@@ -721,9 +654,7 @@ erDiagram
         bigint danh_muc_cha_id FK
         string ma UK
         string ten
-        string mo_ta
         bigint nhom_mac_dinh_id FK
-        string uu_tien_mac_dinh
         boolean dang_hoat_dong
     }
 
@@ -882,7 +813,6 @@ Quan hệ: một vị trí có nhiều người dùng (`nguoi_dung.vi_tri_id`) v
 | `ten` | varchar(255) | NOT NULL | Tên nhóm kỹ thuật viên |
 | `mo_ta` | varchar(255) | NULL | Mô tả lĩnh vực phụ trách |
 | `truong_nhom_id` | bigint unsigned | NULL, FK → `nguoi_dung.id`, ON DELETE SET NULL | Trưởng nhóm |
-| `chien_luoc_phan_cong` | varchar(32) | DEFAULT `khop_ky_nang` | Chiến lược phân công: `khop_ky_nang` (luân chuyển theo tải công việc), `it_viec_nhat` (ít việc nhất), `xoay_vong` (xoay vòng) |
 | `dinh_muc` | smallint unsigned | DEFAULT 20 | Định mức phiếu/người, kiểm tra trong khoảng 1–500 |
 | `dang_hoat_dong` | boolean | DEFAULT true | Trạng thái hoạt động |
 | `created_at`, `updated_at` | timestamp | NULL | Thời điểm tạo/cập nhật bản ghi |
@@ -911,9 +841,7 @@ Quan hệ n-n được khai báo qua `NhomXuLy::members()` và `NguoiDung::teams
 | `danh_muc_cha_id` | bigint unsigned | NULL, FK → `danh_muc.id`, ON DELETE SET NULL | Danh mục cha; NULL là danh mục cấp 1. Mỗi danh mục cha có thể có nhiều danh mục con (tối đa 2 cấp) |
 | `ma` | varchar(64) | NOT NULL, UNIQUE | Mã danh mục sự cố |
 | `ten` | varchar(255) | NOT NULL | Tên danh mục |
-| `mo_ta` | varchar(255) | NULL | Mô tả danh mục |
 | `nhom_mac_dinh_id` | bigint unsigned | NULL, FK → `nhom_xu_ly.id`, ON DELETE SET NULL | Nhóm xử lý mặc định khi tạo phiếu thuộc danh mục này |
-| `uu_tien_mac_dinh` | varchar(2) | NULL | Mức ưu tiên mặc định của danh mục (`P1`–`P4`), lưu để phục vụ cấu hình/gợi ý; mức ưu tiên thực tế của phiếu được tính từ ma trận ảnh hưởng × khẩn cấp |
 | `dang_hoat_dong` | boolean | DEFAULT true | Trạng thái hoạt động; chỉ danh mục đang hoạt động mới được chọn khi tạo phiếu |
 | `created_at`, `updated_at` | timestamp | NULL | Thời điểm tạo/cập nhật bản ghi |
 | Index | — | PK(`id`), UNIQUE(`ma`), INDEX(`nhom_mac_dinh_id`), INDEX(`danh_muc_cha_id`, `dang_hoat_dong`) | Tối ưu duyệt cây danh mục và lọc danh mục đang hoạt động |
@@ -998,77 +926,6 @@ Vai trò: khi chuyển trạng thái, service đóng bản ghi đang mở và gh
 
 Vai trò: người yêu cầu được tự động thêm vào danh sách theo dõi khi tạo phiếu; bảng được dùng trong scope `visibleTo` và xác định người nhận thông báo.
 
-**Bảng 2.7.11. Từ điển dữ liệu bảng `notifications`**
-
-| Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
-|---|---|---|---|
-| `id` | char(36) | PK | UUID của thông báo |
-| `type` | varchar(255) | NOT NULL | Lớp notification, ví dụ `App\Notifications\ThongBaoPhieu` |
-| `notifiable_type` | varchar(255) | NOT NULL | Lớp đối tượng nhận, ví dụ `App\Models\NguoiDung` |
-| `notifiable_id` | bigint unsigned | NOT NULL | ID người nhận thông báo |
-| `data` | text | NOT NULL | Chuỗi JSON chứa `phieu_yeu_cau_id`, `ma_phieu`, `title`, `message`, `url` |
-| `read_at` | timestamp | NULL | Thời điểm đọc; NULL nghĩa là chưa đọc |
-| `created_at`, `updated_at` | timestamp | NULL | Thời điểm tạo/cập nhật thông báo |
-| Index | — | PK(`id`), INDEX(`notifiable_type`, `notifiable_id`) | Truy vấn thông báo theo người dùng |
-
-Vai trò: lưu thông báo kênh database; topbar hiển thị sáu thông báo gần nhất, trang `/thong-bao` hiển thị đầy đủ; `read_at` phục vụ đếm số thông báo chưa đọc.
-
-**Bảng 2.7.12. Từ điển dữ liệu bảng `roles`**
-
-| Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
-|---|---|---|---|
-| `id` | bigint unsigned | PK, auto increment | Khóa chính |
-| `name` | varchar(255) | NOT NULL | Tên vai trò: `requester` (Người yêu cầu), `agent` (Kỹ thuật viên), `lead` (Trưởng nhóm), `admin` (Quản trị viên) |
-| `guard_name` | varchar(255) | NOT NULL | Guard áp dụng; dự án sử dụng `web` |
-| `created_at`, `updated_at` | timestamp | NULL | Thời điểm tạo/cập nhật vai trò |
-| Index | — | PK(`id`), UNIQUE(`name`, `guard_name`) | Chống trùng vai trò trong cùng guard |
-
-Vai trò: bảng của Spatie Permission; 4 vai trò được seed bởi `VaiTroQuyenSeeder`.
-
-**Bảng 2.7.13. Từ điển dữ liệu bảng `permissions`**
-
-| Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
-|---|---|---|---|
-| `id` | bigint unsigned | PK, auto increment | Khóa chính |
-| `name` | varchar(255) | NOT NULL | Mã quyền: `ticket.view.own`, `ticket.view.all`, `ticket.create`, `ticket.update`, `ticket.assign`, `ticket.close`, `ticket.reopen`, `ticket.internal-note`, `report.view`, `catalog.manage`, `user.manage`, `admin.manage` |
-| `guard_name` | varchar(255) | NOT NULL | Guard áp dụng; dự án sử dụng `web` |
-| `created_at`, `updated_at` | timestamp | NULL | Thời điểm tạo/cập nhật quyền |
-| Index | — | PK(`id`), UNIQUE(`name`, `guard_name`) | Chống trùng quyền trong cùng guard |
-
-Vai trò: bảng của Spatie Permission; 12 quyền được seed bởi `VaiTroQuyenSeeder`. Ma trận gán quyền cho từng vai trò được trình bày tại Bảng 2.12.
-
-**Bảng 2.7.14. Từ điển dữ liệu bảng `model_has_roles`**
-
-| Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
-|---|---|---|---|
-| `role_id` | bigint unsigned | PK (thành phần), FK → `roles.id`, ON DELETE CASCADE | Vai trò được gán |
-| `model_type` | varchar(255) | NOT NULL, PK (thành phần) | Lớp người dùng, giá trị `App\Models\NguoiDung` |
-| `model_id` | bigint unsigned | NOT NULL, PK (thành phần) | ID người dùng |
-| Index | — | PK(`role_id`, `model_id`, `model_type`), INDEX(`model_id`, `model_type`) | Gán vai trò cho người dùng |
-
-Vai trò: bảng trung gian của Spatie Permission; controller dùng `syncRoles()` khi tạo/cập nhật người dùng.
-
-**Bảng 2.7.15. Từ điển dữ liệu bảng `model_has_permissions`**
-
-| Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
-|---|---|---|---|
-| `permission_id` | bigint unsigned | PK (thành phần), FK → `permissions.id`, ON DELETE CASCADE | Quyền được gán trực tiếp |
-| `model_type` | varchar(255) | NOT NULL, PK (thành phần) | Lớp người dùng, giá trị `App\Models\NguoiDung` |
-| `model_id` | bigint unsigned | NOT NULL, PK (thành phần) | ID người dùng |
-| Index | — | PK(`permission_id`, `model_id`, `model_type`), INDEX(`model_id`, `model_type`) | Gán quyền trực tiếp cho người dùng |
-
-Vai trò: bảng chuẩn của Spatie Permission dùng để gán quyền trực tiếp cho người dùng; dự án hiện gán quyền qua vai trò nên bảng thường rỗng.
-
-**Bảng 2.7.16. Từ điển dữ liệu bảng `role_has_permissions`**
-
-| Cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
-|---|---|---|---|
-| `permission_id` | bigint unsigned | PK (thành phần), FK → `permissions.id`, ON DELETE CASCADE | Quyền |
-| `role_id` | bigint unsigned | PK (thành phần), FK → `roles.id`, ON DELETE CASCADE | Vai trò |
-| Index | — | PK(`permission_id`, `role_id`), INDEX(`role_id`) | Gán quyền cho vai trò |
-
-Vai trò: bảng trung gian của Spatie Permission; `VaiTroQuyenSeeder` dùng `syncPermissions()` để gán 12 quyền cho 4 vai trò.
-
 Ghi chú: các bảng hạ tầng `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `password_reset_tokens` do Laravel sinh ra, giữ nguyên cấu trúc chuẩn và không trình bày chi tiết trong báo cáo.
 
 ### 2.2.3. Ràng buộc toàn vẹn và chỉ mục
@@ -1084,69 +941,7 @@ Các ràng buộc quan trọng được thiết kế như sau:
 
 ## 2.3. Thiết kế kiến trúc
 
-### 2.3.1. Kiến trúc phân lớp MVC và Service Layer
-
-Hệ thống được xây dựng trên nền tảng Laravel theo mô hình **MVC (Model–View–Controller)**, kết hợp thêm **Service Layer**, **Form Request**, **Policy** và **Enum** để tách biệt trách nhiệm giữa các thành phần.
-
-- **Presentation Layer:** các file Blade, component, layout, Tailwind CSS và Alpine.js. Lớp này chỉ hiển thị dữ liệu, nhận thao tác người dùng và gửi request đến controller.
-- **Application Layer:** route, controller, form request, middleware, policy. Lớp này điều phối request, kiểm tra quyền, xác thực dữ liệu và gọi service.
-- **Domain Layer:** model Eloquent, enum nghiệp vụ, service xử lý phiếu, thông báo, tệp đính kèm. Lớp này chứa logic nghiệp vụ quan trọng và các quy tắc chuyển trạng thái.
-- **Infrastructure Layer:** MySQL, filesystem, mail SMTP, queue, session, cache, notification. Lớp này cung cấp khả năng lưu trữ và giao tiếp với bên ngoài.
-
-**Hình 2.3. Kiến trúc phân lớp của hệ thống**
-
-```mermaid
-flowchart TB
-    subgraph CLIENT["Trình duyệt người dùng"]
-        B1[Blade + Tailwind CSS + Alpine.js]
-    end
-
-    subgraph APP["Laravel Application"]
-        R[Route / Middleware]
-        C[Controller / Form Request]
-        P[Policy / Authorization]
-        S[Service Layer]
-        M[Eloquent Model / Enum]
-        N[Notification / Mail]
-    end
-
-    subgraph DATA["Hạ tầng dữ liệu"]
-        DB[(MySQL ticket_it)]
-        FS[(Storage tệp đính kèm)]
-        MAIL[(SMTP / Mailpit)]
-        CACHE[(Session / Cache / Queue)]
-    end
-
-    B1 -->|HTTP request| R
-    R --> C
-    C --> P
-    C --> S
-    S --> M
-    M --> DB
-    S --> FS
-    S --> N
-    N --> MAIL
-    N --> DB
-    R --> CACHE
-```
-
-**Bảng 2.8. Thành phần và trách nhiệm trong kiến trúc**
-
-| Thành phần | Ví dụ trong dự án | Trách nhiệm |
-|---|---|---|
-| Route | `routes/web.php`, `routes/auth.php` | Định nghĩa URL, method, middleware và tên route |
-| Middleware | `EnsureUserIsActive`, `permission:user.manage` | Chặn tài khoản bị khóa; kiểm tra quyền truy cập |
-| Controller | `PhieuYeuCauController`, `NguoiDungController` | Điều phối request, gọi service, trả view/redirect |
-| Form Request | `LuuPhieuYeuCauRequest`, `CapNhatPhieuYeuCauRequest` | Xác thực dữ liệu và thông báo lỗi tiếng Việt |
-| Policy | `PhieuYeuCauPolicy`, `TepDinhKemPolicy` | Kiểm tra quyền xem/sửa/đóng/phân công/tải tệp |
-| Service | `DichVuPhieuYeuCau`, `DichVuThongBaoPhieu`, `DichVuTepDinhKem` | Chứa logic nghiệp vụ, transaction, ghi sự kiện, gửi thông báo |
-| Model | `NguoiDung`, `PhieuYeuCau`, `BinhLuanPhieu`... | Ánh xạ bảng, quan hệ, cast enum/JSON |
-| Enum | `TrangThaiPhieu`, `UuTienPhieu`, `MucAnhHuong`, `MucKhanCap` | Chuẩn hóa tập giá trị và quy tắc nghiệp vụ |
-| View/Component | `layouts.app`, `x-status-badge`, `x-priority-badge` | Hiển thị giao diện, badge, form, bảng, thông báo |
-| Notification | `ThongBaoPhieu` | Gửi thông báo database và email |
-| Storage | `storage/app/private/phieu/{id}` | Lưu tệp đính kèm ngoài cơ sở dữ liệu |
-
-### 2.3.2. Cấu trúc thư mục mã nguồn
+### 2.3.1. Cấu trúc thư mục mã nguồn
 
 Cấu trúc thư mục chính của dự án:
 
@@ -1188,7 +983,7 @@ TicketIT/
 
 Tên bảng, cột và tệp được Việt hóa để thuận tiện cho việc đọc và bảo vệ đồ án; các thành phần hạ tầng của Laravel (bảng `sessions`, `cache`, `jobs`, `notifications`, route `login`/`register`) được giữ nguyên theo quy ước framework.
 
-### 2.3.3. Sơ đồ triển khai
+### 2.3.2. Sơ đồ triển khai
 
 Trong môi trường phát triển, hệ thống được triển khai trên máy cá nhân sử dụng Laragon (Apache + PHP + MySQL) và Vite dev server cho tài nguyên frontend. Khi triển khai thực tế, có thể dùng Nginx/Apache, PHP-FPM, MySQL và một dịch vụ SMTP riêng.
 
@@ -1216,33 +1011,42 @@ Quy trình tạo phiếu bắt đầu khi người dùng có quyền `ticket.cre
 
 Khi gửi, `LuuPhieuYeuCauRequest` kiểm tra dữ liệu; `DichVuPhieuYeuCau::create()` mở transaction, sinh mã phiếu, tính ưu tiên, gán nhóm mặc định theo danh mục, lưu người theo dõi, ghi sự kiện và lịch sử trạng thái, sau đó gọi dịch vụ thông báo. Nếu gửi thông báo thất bại, lỗi được ghi log nhưng không làm hỏng việc tạo phiếu.
 
+Hình 2.5 mô tả luồng tạo phiếu theo hai làn trách nhiệm: **Người dùng** chọn tạo phiếu, điền thông tin và xác nhận gửi/huỷ; **Hệ thống** hiển thị form, kiểm tra dữ liệu, tạo phiếu và thông báo kết quả. Các bước xử lý chi tiết bên trong transaction (sinh mã, tính ưu tiên, gán nhóm, lưu phiếu, ghi sự kiện, gửi thông báo) được trình bày ở đoạn trên.
+
 **Hình 2.5. Biểu đồ hoạt động tạo phiếu yêu cầu**
 
 ```mermaid
-flowchart TD
-    A[Bắt đầu] --> B[Người dùng mở form tạo phiếu]
-    B --> C[Hệ thống tải danh mục, phòng ban, vị trí]
-    C --> D[Người dùng nhập thông tin]
-    D --> E[Chọn ảnh hưởng và khẩn cấp]
-    E --> F[Giao diện hiển thị mức ưu tiên dự kiến]
-    F --> G[Gửi phiếu]
-    G --> H{Dữ liệu hợp lệ?}
-    H -->|Không| I[Hiển thị lỗi, giữ dữ liệu]
-    I --> D
-    H -->|Có| J[Bắt đầu transaction]
-    J --> K[Sinh mã TK-YYYY-NNNNNN]
-    K --> L[Tính ưu tiên từ ma trận]
-    L --> M[Gán nhóm mặc định theo danh mục]
-    M --> N[Lưu phiếu + người theo dõi]
-    N --> O[Ghi sự kiện + lịch sử trạng thái]
-    O --> P[Gửi thông báo]
-    P --> Q{Thông báo thành công?}
-    Q -->|Không| R[Ghi log lỗi]
-    Q -->|Có| S[Hoàn tất transaction]
-    R --> S
-    S --> T[Chuyển đến trang chi tiết phiếu]
-    T --> U[Kết thúc]
+flowchart LR
+    subgraph ND["Người dùng"]
+        direction TB
+        A((Bắt đầu)) --> B[Chọn tạo phiếu yêu cầu]
+        D[Điền thông tin phiếu] --> E{Xác nhận gửi?}
+    end
+
+    subgraph HT["Hệ thống"]
+        direction TB
+        C[Hiển thị form tạo phiếu]
+        F{Kiểm tra dữ liệu}
+        G[Thông báo lỗi]
+        H[Tạo phiếu yêu cầu]
+        I[Thông báo thành công]
+        M{Hoàn tất}
+        Z(((Kết thúc)))
+    end
+
+    B --> C
+    C --> D
+    E -->|Huỷ| M
+    E -->|Gửi| F
+    F -->|false| G
+    G --> C
+    F -->|true| H
+    H --> I
+    I --> M
+    M --> Z
 ```
+
+Hình 2.6 mô tả trình tự tạo phiếu yêu cầu: người dùng mở form, hệ thống tải danh mục/phòng ban/vị trí và render form; khi gửi, `LuuPhieuYeuCauRequest` xác thực dữ liệu, `DichVuPhieuYeuCau` mở transaction để tạo phiếu, ghi sự kiện/lịch sử trạng thái và gửi thông báo qua database/email, sau đó commit và chuyển hướng đến trang chi tiết phiếu. Lỗi gửi thông báo được ghi log nhưng không ảnh hưởng đến việc tạo phiếu.
 
 **Hình 2.6. Biểu đồ tuần tự tạo phiếu yêu cầu**
 
@@ -1284,7 +1088,7 @@ sequenceDiagram
 
 ### 2.4.2. Quy trình phân công xử lý
 
-Khi staff mở phiếu, hệ thống hiển thị form phân công nếu người dùng có quyền `ticket.assign`. Staff có thể chọn nhóm xử lý và/hoặc kỹ thuật viên. Nếu đây là lần phân công đầu tiên và có người xử lý, hệ thống ghi `phan_cong_luc`, chuyển trạng thái sang `da_phan_cong` và cập nhật `phan_cong_gan_nhat_luc` cho người được giao. Mỗi lần phân công đều được ghi sự kiện kèm tên người xử lý và nhóm; người được phân công nhận thông báo ngay sau đó.
+Khi nhân sự IT mở phiếu, hệ thống hiển thị form phân công nếu người dùng có quyền `ticket.assign`. Nhân sự IT có thể chọn nhóm xử lý và/hoặc kỹ thuật viên. Nếu đây là lần phân công đầu tiên và có người xử lý, hệ thống ghi `phan_cong_luc`, chuyển trạng thái sang `da_phan_cong` và cập nhật `phan_cong_gan_nhat_luc` cho người được giao. Mỗi lần phân công đều được ghi sự kiện kèm tên người xử lý và nhóm; người được phân công nhận thông báo ngay sau đó.
 
 **Hình 2.7. Biểu đồ tuần tự phân công phiếu**
 
@@ -1429,24 +1233,13 @@ Mỗi mức ưu tiên có mục tiêu thời gian phản hồi đầu tiên và 
 
 Trong phiên bản hiện tại, hệ thống đã lưu các mốc `phan_hoi_dau_luc`, `giai_quyet_luc`, `dong_luc`; việc tính vi phạm SLA theo giờ hành động và tạm dừng khi chờ người dùng được xem là hướng phát triển. Khi giải quyết phiếu, service ghi nhận mốc `giai_quyet_luc` để phục vụ báo cáo sau này.
 
-### 2.4.5. Chiến lược phân công
-
-Mỗi nhóm xử lý có trường `chien_luoc_phan_cong` với ba lựa chọn:
-
-1. **`khop_ky_nang` – Luân chuyển theo tải công việc (khuyến nghị):** ưu tiên kỹ thuật viên phù hợp với danh mục/nhóm và có ít phiếu đang mở hơn.
-2. **`it_viec_nhat` – Ít phiếu đang mở nhất:** chọn kỹ thuật viên có số phiếu chưa hoàn tất thấp nhất.
-3. **`xoay_vong` – Xoay vòng:** phân công lần lượt theo danh sách thành viên để chia đều công việc.
-
-Trong phiên bản hiện tại, các chiến lược này được lưu trong cấu hình nhóm và hiển thị cho quản trị viên; thao tác phân công thực tế do Agent/Lead/Admin thực hiện trên giao diện. Cơ chế tự động chọn người dựa trên chiến lược và tải công việc là hướng phát triển tiếp theo, có thể triển khai bằng một service định tuyến tự động mà không thay đổi cấu trúc dữ liệu.
-
-### 2.4.6. Ma trận phân quyền
+### 2.4.5. Ma trận phân quyền
 
 Hệ thống sử dụng Spatie Laravel Permission với bốn vai trò và mười hai quyền. Ngoài kiểm tra quyền ở middleware, các hành động nhạy cảm còn được kiểm tra bằng policy để bảo đảm đúng phạm vi dữ liệu (ví dụ requester chỉ xem phiếu của mình).
 
 **Bảng 2.12. Ma trận phân quyền theo vai trò**
 
 | Quyền | Requester | Agent | Lead | Admin |
-|---|:---:|:---:|:---:|:---:|
 | `ticket.view.own` – Xem phiếu của mình | ✓ | — | — | ✓ |
 | `ticket.view.all` – Xem tất cả phiếu | — | ✓ | ✓ | ✓ |
 | `ticket.create` – Tạo phiếu | ✓ | ✓ | ✓ | ✓ |
@@ -1460,54 +1253,10 @@ Hệ thống sử dụng Spatie Laravel Permission với bốn vai trò và mư�
 | `user.manage` – Quản lý người dùng | — | — | — | ✓ |
 | `admin.manage` – Quản trị hệ thống | — | — | — | ✓ |
 
-Lưu ý: Requester vẫn có thể đóng/mở lại phiếu của mình thông qua policy `close`/`reopen` dù không có quyền `ticket.close`/`ticket.reopen` toàn cục. Admin được policy `before()` cho phép toàn quyền trên phiếu. Các quyền `catalog.manage`, `user.manage`, `admin.manage` được bảo vệ ở cấp route bằng middleware `permission:...`.
-
-### 2.4.7. Quy trình thông báo
-
-Thông báo được gửi qua hai kênh: **database** (hiển thị chuông và trang thông báo) và **email** (SMTP/Mailpit trong môi trường phát triển). Dịch vụ `DichVuThongBaoPhieu` xác định người nhận theo ngữ cảnh, loại bỏ người thực hiện và tài khoản không hoạt động, sau đó gửi thông báo. Nếu gửi thất bại, lỗi được ghi log và không làm gián đoạn nghiệp vụ chính.
-
-**Bảng 2.13. Ma trận sự kiện và đối tượng nhận thông báo**
-
-| Sự kiện | Người nhận | Kênh | Ghi chú |
-|---|---|---|---|
-| Tạo phiếu mới | Staff của nhóm xử lý; nếu chưa có nhóm thì Lead/Admin | Database + Email | Không gửi cho người tạo |
-| Phân công phiếu | Kỹ thuật viên được phân công | Database + Email | Kèm tên người phân công |
-| Đổi trạng thái | Người yêu cầu, người xử lý, staff của nhóm | Database + Email | Nêu rõ trạng thái cũ/mới |
-| Bình luận công khai | Người yêu cầu, người xử lý, người theo dõi | Database + Email | Tạo phản hồi đầu tiên ghi nhận `phan_hoi_dau_luc` |
-| Ghi chú nội bộ | Người xử lý, staff của nhóm | Database + Email | Người yêu cầu không nhận |
-| Tệp đính kèm mới | Người yêu cầu, người xử lý, staff của nhóm | Database + Email | Kèm tên tệp |
-| Đánh dấu đã đọc | Chính người dùng | Database | Xóa chỉ báo chưa đọc |
-
-Mỗi thông báo database lưu `phieu_yeu_cau_id`, `ma_phieu`, `title`, `message`, `url` để giao diện hiển thị và điều hướng. Thông báo email có tiêu đề `[Mã phiếu] Tiêu đề`, lời chào theo tên người nhận, nội dung sự kiện, thông tin phiếu và nút **Xem phiếu**.
 
 ## 2.5. Thiết kế giao diện
 
-### 2.5.1. Nguyên tắc thiết kế và design system
-
-Giao diện được thiết kế theo hướng hiện đại, tối giản và ưu tiên tiếng Việt. Các nguyên tắc chính:
-
-- **Rõ ràng thứ bậc thông tin:** tiêu đề trang, mô tả ngắn, breadcrumb, nút hành động chính và các badge trạng thái/ưu tiên được đặt ở vị trí dễ nhìn.
-- **Nhất quán:** sử dụng chung các component `page-header`, `stat-card`, `status-badge`, `priority-badge`, `empty-state`, `input-error`, `icon`.
-- **Phản hồi tức thời:** mọi thao tác tạo/cập nhật/đóng phiếu đều có thông báo thành công hoặc lỗi; form giữ lại dữ liệu khi validation thất bại.
-- **An toàn thao tác:** các hành động nguy hiểm như đóng phiếu, mở lại, xóa tài khoản đều có hộp thoại xác nhận.
-- **Responsive:** sidebar thu gọn trên mobile, bảng có cuộn ngang, form chuyển từ nhiều cột sang một cột.
-- **Khả năng truy cập:** nhãn form liên kết với input, màu sắc trạng thái có text đi kèm, kích thước nút đủ lớn, độ tương phản phù hợp.
-
-**Design system tóm tắt:**
-
-| Thành phần | Quy ước |
-|---|---|
-| Font chữ | `Instrument Sans`, fallback system-ui, Segoe UI, sans-serif |
-| Màu chính | Indigo (`indigo-600`, `indigo-700`) cho hành động chính |
-| Màu nền | Slate nhạt (`slate-100`), card trắng, viền `slate-200` |
-| Màu trạng thái | Xanh dương (mới), indigo (đã phân công), xanh lá (hoạt động/giải quyết), hổ phách (chờ), cam (chờ NCC), xám (đóng), hồng (mở lại) |
-| Màu ưu tiên | P1 hồng/rose, P2 cam, P3 hổ phách, P4 xám |
-| Bo góc | `rounded-lg` cho input/nút, `rounded-xl` cho card |
-| Bóng đổ | `shadow-sm` cho card, `shadow-lg` cho dropdown |
-| Khoảng cách | Hệ thống spacing của Tailwind (4/6/8px…) |
-| Biểu tượng | Component `x-icon` dùng SVG nội tuyến |
-
-### 2.5.2. Danh sách màn hình
+### 2.5.1. Danh sách màn hình
 
 **Bảng 2.14. Danh sách màn hình và chức năng chính**
 
@@ -1551,7 +1300,7 @@ flowchart TD
     ADMIN --> TEAMS[Quản lý nhóm xử lý]
 ```
 
-### 2.5.3. Mô tả các màn hình chính
+### 2.5.2. Mô tả các màn hình chính
 
 **Màn hình đăng nhập:** bố cục hai cột trên desktop. Cột trái là khối giới thiệu hệ thống với các điểm nổi bật; cột phải là card đăng nhập gồm email, mật khẩu, checkbox ghi nhớ, liên kết quên mật khẩu và đăng ký. Trang hiển thị danh sách tài khoản demo và mật khẩu chung để phục vụ bảo vệ đồ án.
 
@@ -1597,7 +1346,6 @@ Bảo mật là yêu cầu quan trọng vì phiếu hỗ trợ có thể chứa 
 | CSRF | Thao tác trái phép | Token CSRF trên form; SameSite cookie |
 | XSS | Đánh cắp phiên, chèn mã | Blade escaping; không render HTML thô từ input |
 | SQL injection | Lộ/sửa dữ liệu | Eloquent binding; không nối chuỗi SQL |
-| Mass assignment | Ghi đè trường nhạy cảm | `#[Fillable]`; validate bằng Form Request |
 | Lộ thông tin qua email | Rò rỉ nội dung | Chỉ gửi cho người liên quan; không gửi ghi chú nội bộ cho requester |
 | Mất dữ liệu | Không khôi phục được | Backup định kỳ; transaction cho thao tác quan trọng |
 | Thư viện lỗi thời | Lỗ hổng đã biết | Chạy `composer audit`, cập nhật dependency định kỳ |
@@ -1624,7 +1372,6 @@ Hệ thống được phát triển và kiểm thử trên môi trường Window
 | Alpine.js | 3.17 | Tương tác phía client (sidebar, dropdown, tính ưu tiên) |
 | Laravel Breeze | 2.4 (Blade) | Scaffold xác thực |
 | Spatie Permission | 8.3 | Phân quyền theo vai trò |
-| Mail | Mailpit (SMTP `127.0.0.1:1025`, UI `:8025`) | Kiểm thử email trong môi trường phát triển |
 | IDE | Visual Studio Code | Soạn thảo và debug |
 | Quản lý mã nguồn | Git | Theo dõi thay đổi |
 | Định dạng mã | Laravel Pint | Chuẩn hóa code style |
@@ -1652,24 +1399,12 @@ QUEUE_CONNECTION=database
 MAIL_MAILER=smtp
 MAIL_HOST=127.0.0.1
 MAIL_PORT=1025
-MAIL_FROM_ADDRESS="helpdesk@ticket.it"
+MAIL_FROM_ADDRESS="xuankhoi288@gmail.com"
 ```
 
 ## 3.2. Quản lý dự án và tiến độ
 
-### 3.2.1. Cách tổ chức công việc
-
-Nhóm tổ chức công việc theo mô hình Scrum rút gọn kết hợp bảng Kanban. Bảng công việc có thể được triển khai trên Trello, GitHub Projects hoặc công cụ tương đương với các cột:
-
-- **Backlog:** các hạng mục chưa ưu tiên hoặc chưa lên lịch.
-- **To do:** công việc của Sprint hiện tại.
-- **In progress:** đang thực hiện.
-- **Review:** đã hoàn thành, đang tự kiểm tra/đối chiếu yêu cầu.
-- **Done:** đã kiểm thử và tích hợp.
-
-Mỗi thẻ công việc mô tả mục tiêu, đầu ra, người phụ trách và tiêu chí hoàn thành. Cuối mỗi Sprint, nhóm rà soát các chức năng đã làm, cập nhật tài liệu và ghi nhận vấn đề còn tồn đọng.
-
-### 3.2.2. Sprint backlog
+### 3.2.1. Sprint backlog
 
 **Bảng 3.2. Sprint backlog và kết quả thực hiện**
 
@@ -1678,9 +1413,8 @@ Mỗi thẻ công việc mô tả mục tiêu, đầu ra, người phụ trách 
 | S1-01 | Khởi tạo Laravel, cấu hình `.env`, kết nối MySQL | Sprint 1 | Hoàn thành |
 | S1-02 | Cài Breeze, Việt hóa giao diện xác thực | Sprint 1 | Hoàn thành |
 | S1-03 | Tạo migration người dùng, phòng ban, vị trí, nhóm, danh mục, phiếu | Sprint 1 | Hoàn thành |
-| S1-04 | Seed 4 vai trò, 12 quyền, tài khoản demo | Sprint 1 | Hoàn thành |
-| S1-05 | Xây dựng CRUD người dùng, phòng ban, vị trí, nhóm xử lý | Sprint 1 | Hoàn thành |
-| S1-06 | Thiết kế layout, sidebar, topbar, component dùng chung | Sprint 1 | Hoàn thành |
+| S1-04 | Xây dựng CRUD người dùng, phòng ban, vị trí, nhóm xử lý | Sprint 1 | Hoàn thành |
+| S1-05 | Thiết kế layout, sidebar, topbar, component dùng chung | Sprint 1 | Hoàn thành |
 | S2-01 | Xây dựng enum trạng thái, ưu tiên, ảnh hưởng, khẩn cấp | Sprint 2 | Hoàn thành |
 | S2-02 | Xây dựng service tạo phiếu, sinh mã, tính ưu tiên | Sprint 2 | Hoàn thành |
 | S2-03 | Xây dựng danh sách phiếu, tìm kiếm, bộ lọc, phân trang | Sprint 2 | Hoàn thành |
@@ -1690,9 +1424,7 @@ Mỗi thẻ công việc mô tả mục tiêu, đầu ra, người phụ trách 
 | S3-01 | Xây dựng dashboard theo vai trò | Sprint 3 | Hoàn thành |
 | S3-02 | Xây dựng thông báo database + email | Sprint 3 | Hoàn thành |
 | S3-03 | Xây dựng hồ sơ cá nhân, đổi mật khẩu, xóa tài khoản | Sprint 3 | Hoàn thành |
-| S3-04 | Rà soát responsive, empty state, thông báo lỗi | Sprint 3 | Hoàn thành |
-| S3-05 | Kiểm thử chức năng, phân quyền, bảo mật | Sprint 3 | Hoàn thành |
-| S3-06 | Viết README và tài liệu bàn giao | Sprint 3 | Hoàn thành |
+| S3-04 | Kiểm thử chức năng, phân quyền, bảo mật | Sprint 3 | Hoàn thành |
 
 ## 3.3. Xây dựng chức năng xác thực và phân quyền
 
@@ -1899,18 +1631,18 @@ class PhieuYeuCau extends Model
 Các enum `TrangThaiPhieu`, `UuTienPhieu`, `MucAnhHuong`, `MucKhanCap` đóng vai trò là nguồn sự thật cho tập giá trị và quy tắc nghiệp vụ. Ví dụ, `UuTienPhieu::fromImpactUrgency()` hiện thực ma trận ưu tiên:
 
 ```php
-public static function fromImpactUrgency(MucAnhHuong $impact, MucKhanCap $urgency): self
-{
-    return match (true) {
-        $impact === MucAnhHuong::Cao && $urgency === MucKhanCap::Cao => self::P1,
-        $impact === MucAnhHuong::Cao && $urgency === MucKhanCap::TrungBinh => self::P2,
-        $impact === MucAnhHuong::TrungBinh && $urgency === MucKhanCap::Cao => self::P2,
-        $impact === MucAnhHuong::Cao && $urgency === MucKhanCap::Thap => self::P3,
-        $impact === MucAnhHuong::TrungBinh && $urgency === MucKhanCap::TrungBinh => self::P3,
-        $impact === MucAnhHuong::Thap && $urgency === MucKhanCap::Cao => self::P3,
-        default => self::P4,
-    };
-}
+    public static function fromImpactUrgency(MucAnhHuong $impact, MucKhanCap $urgency): self
+    {
+        return match (true) {
+            $impact === MucAnhHuong::Cao && $urgency === MucKhanCap::Cao => self::P1,
+            $impact === MucAnhHuong::Cao && $urgency === MucKhanCap::TrungBinh => self::P2,
+            $impact === MucAnhHuong::TrungBinh && $urgency === MucKhanCap::Cao => self::P2,
+            $impact === MucAnhHuong::Cao && $urgency === MucKhanCap::Thap => self::P3,
+            $impact === MucAnhHuong::TrungBinh && $urgency === MucKhanCap::TrungBinh => self::P3,
+            $impact === MucAnhHuong::Thap && $urgency === MucKhanCap::Cao => self::P3,
+            default => self::P4,
+        };
+    }
 ```
 
 **Service tạo phiếu**
@@ -2412,7 +2144,7 @@ Các quy tắc bảo vệ dữ liệu:
 
 **Quản lý nhóm xử lý**
 
-`NhomXuLyController` hỗ trợ CRUD nhóm, gán trưởng nhóm, thành viên, chiến lược phân công và định mức. Khi lưu, controller tự động thêm trưởng nhóm vào danh sách thành viên nếu chưa có và đánh dấu `la_truong_nhom` trong bảng pivot:
+`NhomXuLyController` hỗ trợ CRUD nhóm, gán trưởng nhóm, thành viên và định mức. Khi lưu, controller tự động thêm trưởng nhóm vào danh sách thành viên nếu chưa có và đánh dấu `la_truong_nhom` trong bảng pivot:
 
 ```php
 $memberIds = collect($data['member_ids'] ?? [])->map(fn ($id) => (int) $id);
@@ -2443,7 +2175,7 @@ Màn hình quản lý người dùng có bảng danh sách với avatar chữ c�
 >
 > *Chèn ảnh chụp màn hình trang `/quan-tri/nguoi-dung` tại đây.*
 
-Màn hình quản lý nhóm xử lý hiển thị danh sách nhóm, trưởng nhóm, số thành viên, số phiếu, chiến lược phân công và trạng thái. Form nhóm cho phép chọn trưởng nhóm, thành viên và định mức.
+Màn hình quản lý nhóm xử lý hiển thị danh sách nhóm, trưởng nhóm, số thành viên, số phiếu và trạng thái. Form nhóm cho phép chọn trưởng nhóm, thành viên và định mức.
 
 > 🖼️ **Hình 3.9. Giao diện quản lý nhóm xử lý**
 >
@@ -2491,35 +2223,8 @@ Nhóm kết hợp nhiều hình thức kiểm thử:
 
 Trong quá trình phát triển, nhóm đã sử dụng bộ kiểm thử tự động của Laravel/PHPUnit cho các luồng cốt lõi (xác thực, phân quyền, tạo phiếu, vòng đời, bình luận, quản trị). Trước khi đóng gói bàn giao, mã kiểm thử tự động được lược bỏ để tinh gọn sản phẩm; báo cáo này trình bày kết quả kiểm thử chức năng và kiểm thử thủ công trên phiên bản bàn giao.
 
-### 3.8.2. Ma trận kiểm thử tổng thể
 
-**Bảng 3.8. Ma trận kiểm thử tổng thể**
-
-| Nhóm chức năng | Kịch bản tiêu biểu | Kết quả |
-|---|---|---|
-| Xác thực | Đăng nhập đúng/sai, khóa tài khoản, giới hạn đăng nhập sai, đăng ký, quên/đặt lại mật khẩu | Đạt |
-| Phân quyền | Requester/Agent/Lead/Admin truy cập đúng phạm vi; chặn route quản trị; chặn xem phiếu người khác | Đạt |
-| Tạo phiếu | Tạo hợp lệ, thiếu trường, danh mục không hoạt động, tệp sai định dạng/quá dung lượng | Đạt |
-| Danh sách/lọc | Tìm theo mã/tiêu đề; lọc trạng thái, ưu tiên, danh mục, người phụ trách; phân trang | Đạt |
-| Vòng đời | Chuyển trạng thái hợp lệ/không hợp lệ; đóng; mở lại; ghi lịch sử | Đạt |
-| Phân công | Gán nhóm/người; cập nhật trạng thái; thông báo; lịch sử | Đạt |
-| Bình luận | Công khai/nội bộ; phản hồi đầu tiên; chặn requester ghi chú nội bộ | Đạt |
-| Tệp đính kèm | Tải lên/xuống; chặn tệp nội bộ với requester; kiểm tra quyền và sự tồn tại | Đạt |
-| Thông báo | Database + email; đánh dấu đọc; loại trừ người thực hiện/tài khoản khóa | Đạt |
-| Quản trị | CRUD người dùng, phòng ban, vị trí, nhóm; ràng buộc xóa; khóa/mở khóa | Đạt |
-| Hồ sơ | Cập nhật thông tin; đổi mật khẩu; xóa tài khoản có xác nhận | Đạt |
-| Giao diện | Responsive, sidebar mobile, bảng cuộn ngang, thông báo lỗi/thành công | Đạt |
-
-### 3.8.3. Các lỗi đã phát hiện và khắc phục
-
-Trong quá trình kiểm thử, nhóm ghi nhận một số lỗi và đã khắc phục:
-
-1. **Lỗi 500 tại trang quản lý người dùng:** view gọi route `quan-tri.nguoi-dung.toggle` nhưng route thực tế được khai báo là `quan-tri.nguoi-dung.kich-hoat`. Đã sửa tên route trong view và bổ sung kiểm thử hồi quy để bảo đảm trang danh sách người dùng hiển thị đúng.
-2. **Thẻ HTML không hợp lệ trong layout:** hai layout dùng `<du_lieu_them>` thay cho `<meta>` và `<noi_dung>` thay cho `<body>`, khiến charset/viewport và style body không được áp dụng đúng. Đã thay bằng thẻ chuẩn.
-3. **Đồng bộ mật khẩu/tài khoản demo:** cập nhật toàn bộ tài khoản demo sang domain `@ticket.it` và mật khẩu mặc định `11111111`, bảo đảm đăng nhập và dữ liệu mẫu nhất quán.
-4. **Kiểm tra route quản trị:** rà soát danh sách route và smoke-test các trang chính (`/tong-quan`, `/phieu-yeu-cau`, `/thong-bao`, `/ho-so`, `/quan-tri/...`) để phát hiện sớm route/tên view không tồn tại.
-
-### 3.8.4. Đánh giá kết quả kiểm thử
+### 3.8.2. Đánh giá kết quả kiểm thử
 
 Các kịch bản kiểm thử chính đều đạt yêu cầu. Hệ thống xử lý đúng các luồng nghiệp vụ quan trọng, phân quyền đúng phạm vi, thông báo được gửi đến đúng người và lịch sử hoạt động được ghi nhận đầy đủ. Các trường hợp biên như chuyển trạng thái không hợp lệ, tệp quá dung lượng, email trùng, tài khoản bị khóa, truy cập trái quyền đều bị chặn và có thông báo phù hợp.
 
@@ -2527,47 +2232,9 @@ Về hiệu năng, với dữ liệu demo nhỏ (7 phiếu, 30 danh mục, 7 ng�
 
 Về giao diện, các trang chính hiển thị đúng trên desktop và mobile; sidebar thu gọn, bảng có cuộn ngang, form chuyển về một cột. Các badge trạng thái/ưu tiên giúp người dùng nhận biết tình trạng phiếu nhanh chóng.
 
-### 3.8.5. Hạn chế trong kiểm thử
-
-- Chưa có kiểm thử tải (load test) với số lượng lớn người dùng/phiếu.
-- Chưa có kiểm thử bảo mật chuyên sâu (penetration test), mới dừng ở kiểm tra phân quyền và dữ liệu đầu vào.
-- Chưa có kiểm thử tự động trên nhiều trình duyệt; mới kiểm tra thủ công trên Chrome/Edge.
-- Chưa có kiểm thử email thật với SMTP của tổ chức; mới dùng Mailpit.
-- Chưa có kiểm thử đồng thời (concurrency) cho sinh mã phiếu và phân công.
-
 ## 3.9. Kết quả đạt được và hạn chế
 
-### 3.9.1. Đối chiếu yêu cầu chức năng với kết quả
-
-**Bảng 3.9. Đối chiếu yêu cầu chức năng với kết quả**
-
-| Mã | Yêu cầu | Kết quả | Ghi chú |
-|---|---|---|---|
-| F01 | Đăng nhập/đăng xuất | Hoàn thành | Có giới hạn đăng nhập sai, chặn tài khoản khóa |
-| F02 | Đăng ký tài khoản | Hoàn thành | Mặc định vai trò requester |
-| F03 | Quên/đặt lại mật khẩu | Hoàn thành | Gửi email qua Mailpit/SMTP |
-| F04 | Xác thực email, đổi mật khẩu | Hoàn thành | Middleware `verified`, xác nhận mật khẩu hiện tại |
-| F05 | Dashboard theo vai trò | Hoàn thành | Thẻ số liệu + phiếu gần đây + hàng đợi |
-| F06 | Tạo phiếu | Hoàn thành | Tính ưu tiên, sinh mã, gán nhóm mặc định |
-| F07 | Danh sách/bộ lọc | Hoàn thành | Tìm kiếm, lọc, phân trang, giữ query |
-| F08 | Chi tiết phiếu | Hoàn thành | Mô tả, tệp, bình luận, timeline, thông tin phụ |
-| F09 | Bình luận công khai | Hoàn thành | Ghi nhận phản hồi đầu tiên |
-| F10 | Ghi chú nội bộ | Hoàn thành | Chỉ staff thấy |
-| F11 | Tệp đính kèm | Hoàn thành | Giới hạn 5 tệp, 5 MB, lưu private |
-| F12 | Phân công | Hoàn thành | Gán nhóm/người, thông báo, lịch sử |
-| F13 | Đổi trạng thái/đóng/mở lại | Hoàn thành | Máy trạng thái 8 bước |
-| F14 | Thông báo | Hoàn thành | Database + email |
-| F15 | Quản lý người dùng | Hoàn thành | CRUD, vai trò, nhóm, khóa/mở khóa |
-| F16 | Quản lý phòng ban/vị trí | Hoàn thành | CRUD + ràng buộc xóa |
-| F17 | Quản lý nhóm xử lý | Hoàn thành | Trưởng nhóm, thành viên, chiến lược, định mức |
-| F18 | Quản lý danh mục | Hoàn thành | 8 cha + 22 con, nhóm/ưu tiên mặc định |
-| F19 | Hồ sơ cá nhân | Hoàn thành | Cập nhật, đổi mật khẩu, xóa tài khoản |
-| F20 | Phân quyền | Hoàn thành | 4 vai trò, 12 quyền, policy |
-| — | Báo cáo – thống kê chuyên sâu | Chưa triển khai | Quyền `report.view` đã có; giao diện báo cáo là hướng phát triển |
-| — | Tự động phân công | Chưa triển khai | Đã có cấu hình chiến lược; hiện phân công thủ công |
-| — | Real-time notification/API | Chưa triển khai | Định hướng mở rộng |
-
-### 3.9.2. Kết quả dữ liệu và giao diện
+### 3.9.1. Kết quả dữ liệu và giao diện
 
 Sau khi chạy migration và seed, cơ sở dữ liệu có:
 
@@ -2586,7 +2253,7 @@ Giao diện đã có đủ các màn hình chính: đăng nhập, đăng ký, qu
 >
 > *Chèn ảnh chụp màn hình trang `/ho-so` tại đây.*
 
-### 3.9.3. Hạn chế và hướng phát triển
+### 3.9.2. Hạn chế và hướng phát triển
 
 **Bảng 3.10. Hạn chế và hướng phát triển**
 

@@ -8,24 +8,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['ma', 'ten', 'mo_ta', 'truong_nhom_id', 'chien_luoc_phan_cong', 'dinh_muc', 'dang_hoat_dong'])]
+#[Fillable(['ma', 'ten', 'mo_ta', 'truong_nhom_id', 'dinh_muc', 'dang_hoat_dong'])]
 class NhomXuLy extends Model
 {
     protected $table = 'nhom_xu_ly';
-
-    /**
-     * Chiến lược phân công hỗ trợ (hiển thị tiếng Việt).
-     *
-     * @return array<string, string>
-     */
-    public static function strategies(): array
-    {
-        return [
-            'khop_ky_nang' => 'Luân chuyển theo tải công việc (khuyến nghị)',
-            'it_viec_nhat' => 'Ít phiếu đang mở nhất',
-            'xoay_vong' => 'Xoay vòng',
-        ];
-    }
 
     /**
      * @return array<string, string>

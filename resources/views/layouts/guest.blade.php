@@ -22,17 +22,13 @@
                         </span>
                         <div>
                             <p class="text-base font-bold">Hệ thống hỗ trợ IT</p>
-                            <p class="text-xs text-indigo-200">Hệ thống ticket hỗ trợ nội bộ</p>
                         </div>
                     </div>
 
                     <h1 class="mt-14 max-w-md text-3xl font-bold leading-tight">
                         Tiếp nhận – phân loại – xử lý yêu cầu IT trong một quy trình duy nhất.
                     </h1>
-                    <p class="mt-4 max-w-md text-sm leading-relaxed text-indigo-100">
-                        Theo dõi tiến độ, trao đổi với kỹ thuật viên và đo lường thời gian phản hồi theo cam kết SLA.
-                    </p>
-
+                    
                     <ul class="mt-8 space-y-3 text-sm text-indigo-100">
                         <li class="flex items-start gap-2">
                             <x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
@@ -49,7 +45,7 @@
                     </ul>
                 </div>
 
-                <p class="relative text-xs text-indigo-300">© {{ now()->year }} Hệ thống hỗ trợ IT · Vận hành theo quy trình hỗ trợ rút gọn</p>
+                <p class="relative text-xs text-indigo-300">© {{ now()->year }} Hệ thống hỗ trợ IT</p>
             </section>
 
             <section class="flex items-center justify-center px-4 py-10 sm:px-8">
@@ -60,7 +56,6 @@
                         </span>
                         <div>
                             <p class="text-sm font-bold text-slate-900">Hệ thống hỗ trợ IT</p>
-                            <p class="text-xs text-slate-500">Hệ thống ticket hỗ trợ</p>
                         </div>
                     </div>
 
@@ -69,7 +64,7 @@
                     </div>
 
                     <p class="mt-6 text-center text-xs text-slate-400">
-                        {{ config('app.name', 'Hệ thống hỗ trợ IT') }} · Hỗ trợ kỹ thuật nội bộ
+                        {{ config('app.name', 'Hệ thống hỗ trợ IT') }} · Designed by Nguyen Xun Khoi
                     </p>
                 </div>
             </section>

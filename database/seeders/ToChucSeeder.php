@@ -53,7 +53,6 @@ class ToChucSeeder extends Seeder
             NhomXuLy::query()->updateOrCreate(
                 ['ma' => $nhomXuLy['ma']],
                 $nhomXuLy + [
-                    'chien_luoc_phan_cong' => 'khop_ky_nang',
                     'dang_hoat_dong' => true,
                 ],
             );

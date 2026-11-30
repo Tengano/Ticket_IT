@@ -36,14 +36,6 @@
                 </select>
             </div>
             <div>
-                <label for="chien_luoc_phan_cong" class="field-label">Chiến lược phân công <span class="text-rose-500">*</span></label>
-                <select id="chien_luoc_phan_cong" name="chien_luoc_phan_cong" required class="field">
-                    @foreach ($strategies as $value => $label)
-                        <option value="{{ $value }}" @selected(old('chien_luoc_phan_cong', $team->chien_luoc_phan_cong ?: 'khop_ky_nang') === $value)>{{ $label }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
                 <label for="dinh_muc" class="field-label">Định mức phiếu / người <span class="text-rose-500">*</span></label>
                 <input id="dinh_muc" type="number" name="dinh_muc" min="1" max="500" value="{{ old('dinh_muc', $team->dinh_muc ?: 20) }}" required class="field">
                 <x-input-error :messages="$errors->get('dinh_muc')" class="field-error" />

@@ -36,7 +36,7 @@ quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
 
 ### 🗂️ Quản trị & danh mục nền
 - CRUD người dùng, bật/tắt tài khoản, gán vai trò, phòng ban, vị trí, nhóm xử lý.
-- CRUD phòng ban, vị trí, nhóm xử lý (trưởng nhóm/thành viên/chiến lược phân công/định mức).
+- CRUD phòng ban, vị trí, nhóm xử lý (trưởng nhóm/thành viên/định mức).
 - Dữ liệu mẫu: 5 phòng ban, 5 vị trí, 5 nhóm xử lý, 8 danh mục cha + 22 danh mục con, 7 người dùng, 7 phiếu demo.
 
 ### 🔔 Thông báo & trải nghiệm
@@ -70,9 +70,9 @@ quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
 | `nguoi_dung` | ten, email, dien_thoai, password, phong_ban_id, vi_tri_id, dang_hoat_dong | Tài khoản người dùng |
 | `phong_ban` | ma, ten, dang_hoat_dong | Danh mục phòng ban |
 | `vi_tri` | ten, dang_hoat_dong | Vị trí / phòng làm việc |
-| `nhom_xu_ly` | ma, ten, truong_nhom_id, chien_luoc_phan_cong, dinh_muc | Nhóm kỹ thuật viên |
+| `nhom_xu_ly` | ma, ten, truong_nhom_id, dinh_muc | Nhóm kỹ thuật viên |
 | `nhom_xu_ly_nguoi_dung` | nhom_xu_ly_id, nguoi_dung_id, la_truong_nhom | Thành viên nhóm |
-| `danh_muc` | danh_muc_cha_id, ma, ten, nhom_mac_dinh_id, uu_tien_mac_dinh | Danh mục sự cố 2 cấp |
+| `danh_muc` | danh_muc_cha_id, ma, ten, nhom_mac_dinh_id | Danh mục sự cố 2 cấp |
 | `phieu_yeu_cau` | ma, tieu_de, mo_ta, nguoi_yeu_cau_id, trang_thai, uu_tien, anh_huong, khan_cap | Phiếu yêu cầu hỗ trợ |
 | `binh_luan_phieu` | phieu_yeu_cau_id, nguoi_dung_id, noi_dung, loai, la_phan_hoi_dau | Bình luận / ghi chú nội bộ |
 | `tep_dinh_kem` | phieu_yeu_cau_id, binh_luan_id, nguoi_tai_len_id, duong_dan, ten_goc, kich_thuoc | Tệp đính kèm |
@@ -204,10 +204,3 @@ php artisan route:list    # danh sách route tiếng Việt
 ```
 
 ---
-
-## 🗺️ Hướng phát triển
-
-- Phân loại tự động danh mục/ưu tiên từ nội dung phiếu.
-- Định tuyến tự động theo nhóm – tải công việc.
-- SLA theo giờ hành chính (tạm dừng khi chờ người dùng) và báo cáo tuân thủ.
-- Xuất báo cáo Excel/PDF và đánh giá hài lòng người dùng.

@@ -1,7 +1,5 @@
 <x-app-layout>
-    @php($strategyLabels = ['skill_weighted' => 'Khớp kỹ năng', 'least_open' => 'Ít việc nhất', 'round_robin' => 'Xoay vòng'])
-
-    <x-page-header title="Nhóm xử lý" description="Nhóm tiếp nhận ticket theo danh mục, có trưởng nhóm và chiến lược phân công riêng."
+    <x-page-header title="Nhóm xử lý" description="Nhóm tiếp nhận ticket theo danh mục, có trưởng nhóm và định mức riêng."
         :breadcrumbs="[['label' => 'Tổng quan', 'url' => route('tong-quan')], ['label' => 'Nhóm xử lý']]">
         <x-slot name="actions">
             <a href="{{ route('quan-tri.nhom-xu-ly.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Thêm nhóm</a>
@@ -24,7 +22,7 @@
             <div class="overflow-x-auto">
                 <table class="table-base">
                     <thead>
-                        <tr><th>Nhóm</th><th>Trưởng nhóm</th><th>Chiến lược</th><th>Thành viên</th><th>PhieuYeuCau</th><th>Trạng thái</th><th></th></tr>
+                        <tr><th>Nhóm</th><th>Trưởng nhóm</th><th>Thành viên</th><th>PhieuYeuCau</th><th>Trạng thái</th><th></th></tr>
                     </thead>
                     <tbody>
                         @foreach ($teams as $team)
@@ -34,7 +32,6 @@
                                     <p class="font-mono text-xs text-slate-400">{{ $team->ma }}</p>
                                 </td>
                                 <td class="text-sm">{{ $team->lead?->ten ?? '—' }}</td>
-                                <td class="text-sm">{{ $strategyLabels[$team->chien_luoc_phan_cong] ?? $team->chien_luoc_phan_cong }}</td>
                                 <td class="text-sm">{{ $team->members_count }} / {{ $team->dinh_muc }}</td>
                                 <td class="text-sm">{{ $team->tickets_count }}</td>
                                 <td>

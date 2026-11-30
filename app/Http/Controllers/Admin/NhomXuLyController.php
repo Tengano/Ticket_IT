@@ -87,7 +87,6 @@ class NhomXuLyController extends Controller
     {
         return [
             'staff' => NguoiDung::query()->active()->role(['agent', 'lead'])->orderBy('ten')->get(),
-            'strategies' => NhomXuLy::strategies(),
         ];
     }
 
@@ -101,7 +100,6 @@ class NhomXuLyController extends Controller
             'ten' => ['required', 'string', 'max:255'],
             'mo_ta' => ['nullable', 'string', 'max:255'],
             'truong_nhom_id' => ['nullable', Rule::exists('nguoi_dung', 'id')->where('dang_hoat_dong', true)],
-            'chien_luoc_phan_cong' => ['required', Rule::in(['khop_ky_nang', 'it_viec_nhat', 'xoay_vong'])],
             'dinh_muc' => ['required', 'integer', 'between:1,500'],
             'dang_hoat_dong' => ['boolean'],
             'member_ids' => ['nullable', 'array'],
@@ -124,7 +122,6 @@ class NhomXuLyController extends Controller
             'ten' => $data['ten'],
             'mo_ta' => $data['mo_ta'] ?? null,
             'truong_nhom_id' => $data['truong_nhom_id'] ?? null,
-            'chien_luoc_phan_cong' => $data['chien_luoc_phan_cong'],
             'dinh_muc' => $data['dinh_muc'],
             'dang_hoat_dong' => $data['dang_hoat_dong'],
         ];

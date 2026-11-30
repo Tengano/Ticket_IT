@@ -148,7 +148,6 @@ return [
         'file' => 'tệp',
         'code' => 'mã',
         'timezone' => 'múi giờ',
-        'assignment_strategy' => 'chiến lược phân công',
         'capacity' => 'định mức công việc',
     ],
 ];
