@@ -1,14 +1,8 @@
-# 🎫 Hệ thống hỗ trợ IT (TicketIT)
+# Hệ thống hỗ trợ IT (TicketIT)
 
 Ứng dụng tiếp nhận, phân loại, xử lý và theo dõi yêu cầu hỗ trợ IT nội bộ.
 Người dùng gửi **phiếu yêu cầu** qua web; kỹ thuật viên tiếp nhận, trao đổi, ghi chú nội bộ và cập nhật trạng thái;
 quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
-
-> 📄 **Báo cáo đồ án chi tiết:** [BaoCao.md](BaoCao.md)
-
-> Toàn bộ mã nguồn, tên bảng/cột cơ sở dữ liệu và tên tệp đã được Việt hoá để dễ đọc, dễ bảo vệ đồ án.
-> Các thành phần hạ tầng của framework (bảng `sessions`, `cache`, `jobs`, `notifications`, bảng phân quyền của Spatie,
-> route xác thực `login`/`register`...) được giữ nguyên tên gốc.
 
 ![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
@@ -17,7 +11,7 @@ quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
 
 ---
 
-## ✨ Tính năng
+## Tính năng
 
 ### 🔐 Xác thực & phân quyền
 - Đăng nhập, đăng ký, quên/đặt lại mật khẩu, xác nhận mật khẩu — giao diện tiếng Việt.
