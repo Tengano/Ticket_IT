@@ -40,14 +40,6 @@ class DanhMuc extends Model
     }
 
     /**
-     * @return BelongsTo<NhomXuLy, $this>
-     */
-    public function defaultTeam(): BelongsTo
-    {
-        return $this->belongsTo(NhomXuLy::class, 'nhom_mac_dinh_id');
-    }
-
-    /**
      * @return HasMany<PhieuYeuCau, $this>
      */
     public function tickets(): HasMany

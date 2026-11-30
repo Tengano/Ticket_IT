@@ -84,7 +84,7 @@ SLIDE 7 – Yêu cầu chức năng
 Nội dung: 20 yêu cầu chức năng, chia 5 nhóm:
 
 Nhóm | Chức năng chính
-Tài khoản & hồ sơ | Đăng nhập/đăng xuất, đăng ký, quên/đặt lại mật khẩu, xác thực email, đổi mật khẩu, hồ sơ cá nhân
+Tài khoản & hồ sơ | Đăng nhập/đăng xuất, đăng ký, quên/đặt lại mật khẩu, đổi mật khẩu, hồ sơ cá nhân
 Phiếu & tra cứu | Dashboard theo vai trò, tạo phiếu, danh sách/tìm kiếm/lọc, xem chi tiết, bình luận công khai
 Xử lý & thông báo | Phân công, đổi trạng thái/đóng/mở lại, thông báo trong ứng dụng và email
 Quản trị & phân quyền | Người dùng, phòng ban/vị trí, nhóm xử lý, danh mục 2 cấp (dữ liệu nền), phân quyền
@@ -198,7 +198,7 @@ SLIDE 15 – Kiến trúc hệ thống
 Nội dung:
 - Service Layer: DichVuPhieuYeuCau, DichVuTepDinhKem, DichVuThongBaoPhieu
 - Enum nghiệp vụ: TrangThaiPhieu, UuTienPhieu, MucAnhHuong, MucKhanCap, LoaiBinhLuan, LoaiSuKienPhieu
-- Middleware: auth, verified, permission:..., EnsureUserIsActive
+- Middleware: auth, permission:..., EnsureUserIsActive
 - Công nghệ: PHP 8.3, Laravel 13.36, MySQL 8.4, Blade, Tailwind CSS 4.3, Alpine.js 3.17, Vite 8, Breeze 2.4, Spatie Permission 8.3
 - Môi trường phát triển: Windows 11 + Laragon/Apache, PHP 8.3.30, MySQL 8.4, VS Code, Git, Laravel Pint, Mailpit
 
@@ -213,8 +213,6 @@ SLIDE 16 – Thiết kế bảo mật
 
 Nội dung:
 - Xác thực: email/mật khẩu; mật khẩu hash bằng bcrypt; ghi nhớ đăng nhập; đăng xuất hủy phiên + tái tạo CSRF token
-- Xác thực email: middleware verified; gửi lại email có giới hạn tần suất
-- Xác nhận mật khẩu: bắt buộc khi đổi mật khẩu/xóa tài khoản
 - Chống brute-force: tối đa 5 lần sai theo email + IP; khóa tạm thời
 - Chặn tài khoản bị vô hiệu hóa: kiểm tra khi đăng nhập và mọi request qua EnsureUserIsActive
 - Phân quyền: RBAC (Role-Based Access Control) 4 vai trò – 12 quyền; middleware cho route quản trị; policy cho từng phiếu/tệp
@@ -227,8 +225,8 @@ Lời dẫn: “Bảo mật được thiết kế theo nhiều lớp, từ xác 
 SLIDE 17 – Thiết kế giao diện
 ================================================================
 
-Nội dung: 15 màn hình chính:
-- Xác thực: đăng nhập, đăng ký, quên mật khẩu, đặt lại mật khẩu, xác thực email
+Nội dung: 14 màn hình chính:
+- Xác thực: đăng nhập, đăng ký, quên mật khẩu, đặt lại mật khẩu
 - Không gian làm việc: tổng quan, danh sách phiếu, tạo phiếu, chi tiết phiếu, thông báo, hồ sơ cá nhân
 - Quản trị: người dùng, phòng ban, vị trí, nhóm xử lý
 

@@ -96,22 +96,6 @@ class PhieuYeuCau extends Model
     }
 
     /**
-     * @return HasMany<BinhLuanPhieu, $this>
-     */
-    public function publicComments(): HasMany
-    {
-        return $this->hasMany(BinhLuanPhieu::class, 'phieu_yeu_cau_id')->where('loai', 'cong_khai');
-    }
-
-    /**
-     * @return HasMany<BinhLuanPhieu, $this>
-     */
-    public function internalNotes(): HasMany
-    {
-        return $this->hasMany(BinhLuanPhieu::class, 'phieu_yeu_cau_id')->where('loai', 'noi_bo');
-    }
-
-    /**
      * @return HasMany<TepDinhKem, $this>
      */
     public function attachments(): HasMany
@@ -185,8 +169,4 @@ class PhieuYeuCau extends Model
         return $this->trang_thai->allowedTransitions();
     }
 
-    public function isFirstResponsePending(): bool
-    {
-        return $this->phan_hoi_dau_luc === null;
-    }
 }

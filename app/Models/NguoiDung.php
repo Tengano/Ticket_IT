@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
@@ -30,7 +29,6 @@ class NguoiDung extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'dang_hoat_dong' => 'boolean',
             'phan_cong_gan_nhat_luc' => 'datetime',
@@ -80,15 +78,6 @@ class NguoiDung extends Authenticatable
     }
 
     /**
-     * @return BelongsToMany<PhieuYeuCau, $this>
-     */
-    public function watchedTickets(): BelongsToMany
-    {
-        return $this->belongsToMany(PhieuYeuCau::class, 'nguoi_theo_doi', 'nguoi_dung_id', 'phieu_yeu_cau_id')
-            ->withTimestamps();
-    }
-
-    /**
      * @param  Builder<NguoiDung>  $query
      * @return Builder<NguoiDung>
      */
@@ -105,11 +94,6 @@ class NguoiDung extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->hasRole('admin');
-    }
-
-    public function isLeadOrAdmin(): bool
-    {
-        return $this->hasAnyRole(['lead', 'admin']);
     }
 
     public function initials(): string

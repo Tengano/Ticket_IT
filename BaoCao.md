@@ -293,7 +293,7 @@ flowchart LR
 
 **Phạm vi chức năng:**
 
-- Quản lý tài khoản, đăng nhập, đăng ký, quên/đặt lại mật khẩu, xác thực email, đổi mật khẩu và xóa tài khoản.
+- Quản lý tài khoản, đăng nhập, đăng ký, quên/đặt lại mật khẩu, đổi mật khẩu và xóa tài khoản.
 - Phân quyền theo bốn vai trò và mười hai quyền chi tiết.
 - Quản lý phiếu yêu cầu: tạo, xem, tìm kiếm, lọc, cập nhật, phân công, đổi trạng thái, đóng, mở lại.
 - Bình luận công khai, ghi chú nội bộ, tệp đính kèm và lịch sử hoạt động.
@@ -308,7 +308,7 @@ flowchart LR
 - Chưa tích hợp trực tiếp với hệ thống ERP, LMS, email nội bộ hoặc Active Directory/SSO.
 - Chưa có module báo cáo – thống kê chuyên sâu; quyền `report.view` đã được khai báo nhưng giao diện báo cáo chưa triển khai.
 - Chưa tự động phân công theo tải công việc; thao tác phân công hiện do kỹ thuật viên/trưởng nhóm thực hiện thủ công.
-- Chưa có cơ chế tính vi phạm SLA theo giờ hành chính và tạm dừng khi chờ người dùng; các mốc thời gian và mục tiêu SLA đã được chuẩn bị trong enum.
+- Chưa có cơ chế tính vi phạm SLA theo giờ hành chính và tạm dừng khi chờ người dùng; hệ thống mới lưu các mốc thời gian xử lý để phục vụ báo cáo sau này.
 - Chưa có API public, real-time notification (WebSocket) hoặc đánh giá hài lòng sau khi đóng phiếu.
 - Chưa tích hợp quét virus cho tệp đính kèm; hệ thống chỉ kiểm tra định dạng và dung lượng.
 
@@ -342,7 +342,7 @@ Bảng 1.2 liệt kê các yêu cầu chức năng của hệ thống, mã hóa 
 | F01 | Đăng nhập / đăng xuất | Xác thực bằng email và mật khẩu; hỗ trợ ghi nhớ đăng nhập; chặn tài khoản bị vô hiệu hóa | Tất cả | Cao |
 | F02 | Đăng ký tài khoản | Người dùng mới tự đăng ký; mặc định nhận vai trò `requester` | Khách | Cao |
 | F03 | Quên / đặt lại mật khẩu | Gửi liên kết đặt lại qua email; đặt mật khẩu mới bằng token | Khách | Cao |
-| F04 | Xác thực email và đổi mật khẩu | Gửi lại email xác thực; xác nhận mật khẩu hiện tại khi đổi mật khẩu | Người dùng | Trung bình |
+| F04 | Đổi mật khẩu | Cập nhật mật khẩu khi đã đăng nhập; kiểm tra mật khẩu hiện tại | Người dùng | Trung bình |
 | F05 | Dashboard theo vai trò | Hiển thị số liệu tổng quan và danh sách phiếu gần đây phù hợp với vai trò | Requester, Agent, Lead, Admin | Cao |
 | F06 | Tạo phiếu yêu cầu | Nhập tiêu đề, mô tả, danh mục, phòng ban, vị trí, mức ảnh hưởng, độ khẩn cấp, tệp đính kèm | Requester, Staff | Cao |
 | F07 | Danh sách và bộ lọc phiếu | Tìm kiếm theo mã/tiêu đề; lọc theo trạng thái, ưu tiên, danh mục, nhóm, người phụ trách; phân trang | Requester, Staff | Cao |
@@ -357,7 +357,7 @@ Bảng 1.2 liệt kê các yêu cầu chức năng của hệ thống, mã hóa 
 | F16 | Quản lý phòng ban, vị trí | CRUD phòng ban, vị trí; kiểm tra ràng buộc trước khi xóa | Admin | Trung bình |
 | F17 | Quản lý nhóm xử lý | CRUD nhóm; gán trưởng nhóm, thành viên, định mức | Admin | Trung bình |
 | F18 | Quản lý danh mục sự cố | CRUD danh mục hai cấp; gán nhóm xử lý mặc định | Admin | Trung bình |
-| F19 | Hồ sơ cá nhân | Cập nhật họ tên, email; đổi mật khẩu; xóa tài khoản có xác nhận mật khẩu | Người dùng | Trung bình |
+| F19 | Hồ sơ cá nhân | Cập nhật họ tên, email; đổi mật khẩu; xóa tài khoản có nhập lại mật khẩu | Người dùng | Trung bình |
 | F20 | Phân quyền | Kiểm soát quyền xem, tạo, sửa, phân công, đóng, mở lại, ghi chú, quản trị | Hệ thống | Cao |
 
 ### 1.4.2. Yêu cầu phi chức năng
@@ -545,7 +545,7 @@ Trong phần này, nhóm đặc tả chi tiết hai ca sử dụng quan trọng 
 | **Tác nhân chính** | Requester (hoặc Staff) |
 | **Tác nhân phụ** | Hệ thống (sinh mã, tính ưu tiên, ghi lịch sử, gửi thông báo) |
 | **Mục tiêu** | Ghi nhận một yêu cầu hỗ trợ mới với đầy đủ thông tin để bộ phận IT có thể tiếp nhận và xử lý |
-| **Tiền điều kiện** | Người dùng đã đăng nhập, tài khoản đang hoạt động và đã xác thực email; có quyền `ticket.create` |
+| **Tiền điều kiện** | Người dùng đã đăng nhập, tài khoản đang hoạt động; có quyền `ticket.create` |
 | **Hậu điều kiện** | Phiếu mới được tạo với mã duy nhất, trạng thái `moi`, mức ưu tiên được tính tự động; người yêu cầu được thêm vào danh sách theo dõi; sự kiện và lịch sử trạng thái được ghi; thông báo được gửi đến nhóm/staff phù hợp |
 | **Luồng chính** | 1. Người dùng chọn **Tạo phiếu**.<br>2. Hệ thống hiển thị biểu mẫu với danh mục, phòng ban, vị trí mặc định theo hồ sơ.<br>3. Người dùng nhập tiêu đề, mô tả, chọn danh mục con, phòng ban, vị trí.<br>4. Người dùng chọn mức ảnh hưởng (1–3) và độ khẩn cấp (1–3); giao diện hiển thị mức ưu tiên dự kiến.<br>5. Người dùng có thể đính kèm tối đa 5 tệp hợp lệ.<br>6. Người dùng gửi phiếu.<br>7. Hệ thống kiểm tra dữ liệu bằng `LuuPhieuYeuCauRequest`.<br>8. Hệ thống sinh mã `TK-YYYY-NNNNNN`, tính ưu tiên, gán nhóm mặc định theo danh mục.<br>9. Hệ thống lưu phiếu, người theo dõi, sự kiện `tao_moi`, lịch sử trạng thái `moi`.<br>10. Hệ thống gửi thông báo cho nhóm xử lý hoặc lead/admin nếu chưa có nhóm.<br>11. Hệ thống chuyển đến trang chi tiết phiếu và hiển thị thông báo thành công. |
 | **Luồng thay thế** | 4a. Người dùng không chọn phòng ban/vị trí → hệ thống dùng giá trị mặc định từ hồ sơ cá nhân.<br>5a. Người dùng không đính kèm tệp → phiếu vẫn được tạo bình thường.<br>8a. Danh mục không có nhóm mặc định → phiếu ở trạng thái `moi`, chưa có nhóm; staff có thể phân công sau. |
@@ -739,7 +739,7 @@ erDiagram
 | `ten` | varchar(255) | NOT NULL | Họ và tên người dùng |
 | `email` | varchar(255) | NOT NULL, UNIQUE | Email đăng nhập |
 | `dien_thoai` | varchar(32) | NULL | Số điện thoại liên hệ |
-| `email_verified_at` | timestamp | NULL | Thời điểm xác thực email |
+| `email_verified_at` | timestamp | NULL | Trường chuẩn của Laravel, hiện dự phòng |
 | `password` | varchar(255) | NOT NULL | Mật khẩu đã hash bcrypt |
 | `phong_ban_id` | bigint unsigned | FK → `phong_ban.id`, NULL, ON DELETE SET NULL | Phòng ban của người dùng |
 | `vi_tri_id` | bigint unsigned | FK → `vi_tri.id`, NULL, ON DELETE SET NULL | Vị trí làm việc |
@@ -846,7 +846,7 @@ Quan hệ n-n được khai báo qua `NhomXuLy::members()` và `NguoiDung::teams
 | `created_at`, `updated_at` | timestamp | NULL | Thời điểm tạo/cập nhật bản ghi |
 | Index | — | PK(`id`), UNIQUE(`ma`), INDEX(`nhom_mac_dinh_id`), INDEX(`danh_muc_cha_id`, `dang_hoat_dong`) | Tối ưu duyệt cây danh mục và lọc danh mục đang hoạt động |
 
-Quan hệ: `parent`, `children`, `defaultTeam`, `tickets`; hàm `fullName()` hiển thị dạng `Danh mục cha / Danh mục con`.
+Quan hệ: `parent`, `children`, `tickets`; hàm `fullName()` hiển thị dạng `Danh mục cha / Danh mục con`.
 
 **Bảng 2.7.6. Từ điển dữ liệu bảng `binh_luan_phieu`**
 
@@ -957,7 +957,7 @@ TicketIT/
 │   │   └── Requests/          Form Request cho phiếu, bình luận, tệp, hồ sơ, admin
 │   ├── Models/                NguoiDung, PhongBan, ViTri, NhomXuLy, DanhMuc,
 │   │                           PhieuYeuCau, BinhLuanPhieu, TepDinhKem,
-│   │                           SuKienPhieu, LichSuTrangThai, NguoiTheoDoi
+│   │                           SuKienPhieu, LichSuTrangThai
 │   ├── Notifications/         ThongBaoPhieu
 │   ├── Policies/              PhieuYeuCauPolicy, TepDinhKemPolicy
 │   └── Services/Phieu/        DichVuPhieuYeuCau, DichVuTepDinhKem,
@@ -1220,7 +1220,7 @@ Mức ưu tiên của phiếu được tính tự động từ hai chiều: **m�
 | **Trung bình (2)** – ảnh hưởng 1 phòng ban | P4 | P3 | P2 |
 | **Cao (3)** – ảnh hưởng hệ thống dùng chung | P3 | P2 | **P1** |
 
-Mỗi mức ưu tiên có mục tiêu thời gian phản hồi đầu tiên và thời gian giải quyết tương ứng. Các mục tiêu này được định nghĩa trong enum `UuTienPhieu` và có thể dùng để xây dựng báo cáo tuân thủ SLA trong tương lai.
+Mỗi mức ưu tiên có mục tiêu thời gian phản hồi đầu tiên và thời gian giải quyết tương ứng. Các mục tiêu này được xác định trong thiết kế nghiệp vụ và có thể bổ sung khi triển khai báo cáo tuân thủ SLA trong tương lai.
 
 **Bảng 2.11. Mục tiêu thời gian phản hồi và giải quyết theo SLA**
 
@@ -1266,17 +1266,16 @@ Hệ thống sử dụng Spatie Laravel Permission với bốn vai trò và mư�
 | 2 | Đăng ký | `/register` | Khách | Tạo tài khoản requester |
 | 3 | Quên mật khẩu | `/forgot-password` | Khách | Gửi liên kết đặt lại qua email |
 | 4 | Đặt lại mật khẩu | `/reset-password/{token}` | Khách | Đặt mật khẩu mới |
-| 5 | Xác thực email | `/verify-email` | Người dùng | Gửi lại email xác thực |
-| 6 | Tổng quan | `/tong-quan` | Tất cả | Thống kê theo vai trò, phiếu gần đây, hàng đợi |
-| 7 | Danh sách phiếu | `/phieu-yeu-cau` | Tất cả | Tìm kiếm, lọc, phân trang |
-| 8 | Tạo phiếu | `/phieu-yeu-cau/create` | Requester, Staff | Nhập thông tin, chọn ảnh hưởng/khẩn cấp, đính kèm |
-| 9 | Chi tiết phiếu | `/phieu-yeu-cau/{id}` | Người được xem | Xem mô tả, tệp, bình luận, lịch sử; cập nhật/phân công |
-| 10 | Thông báo | `/thong-bao` | Tất cả | Xem, đánh dấu đã đọc |
-| 11 | Hồ sơ cá nhân | `/ho-so` | Tất cả | Cập nhật thông tin, đổi mật khẩu, xóa tài khoản |
-| 12 | Quản lý người dùng | `/quan-tri/nguoi-dung` | Admin | CRUD, gán vai trò/nhóm, khóa/mở khóa |
-| 13 | Quản lý phòng ban | `/quan-tri/phong-ban` | Admin | CRUD phòng ban |
-| 14 | Quản lý vị trí | `/quan-tri/vi-tri` | Admin | CRUD vị trí |
-| 15 | Quản lý nhóm xử lý | `/quan-tri/nhom-xu-ly` | Admin | CRUD nhóm, thành viên, chiến lược, định mức |
+| 5 | Tổng quan | `/tong-quan` | Tất cả | Thống kê theo vai trò, phiếu gần đây, hàng đợi |
+| 6 | Danh sách phiếu | `/phieu-yeu-cau` | Tất cả | Tìm kiếm, lọc, phân trang |
+| 7 | Tạo phiếu | `/phieu-yeu-cau/create` | Requester, Staff | Nhập thông tin, chọn ảnh hưởng/khẩn cấp, đính kèm |
+| 8 | Chi tiết phiếu | `/phieu-yeu-cau/{id}` | Người được xem | Xem mô tả, tệp, bình luận, lịch sử; cập nhật/phân công |
+| 9 | Thông báo | `/thong-bao` | Tất cả | Xem, đánh dấu đã đọc |
+| 10 | Hồ sơ cá nhân | `/ho-so` | Tất cả | Cập nhật thông tin, đổi mật khẩu, xóa tài khoản |
+| 11 | Quản lý người dùng | `/quan-tri/nguoi-dung` | Admin | CRUD, gán vai trò/nhóm, khóa/mở khóa |
+| 12 | Quản lý phòng ban | `/quan-tri/phong-ban` | Admin | CRUD phòng ban |
+| 13 | Quản lý vị trí | `/quan-tri/vi-tri` | Admin | CRUD vị trí |
+| 14 | Quản lý nhóm xử lý | `/quan-tri/nhom-xu-ly` | Admin | CRUD nhóm, thành viên, chiến lược, định mức |
 
 **Hình 2.10. Sơ đồ điều hướng các màn hình chính**
 
@@ -1321,8 +1320,7 @@ flowchart TD
 Bảo mật là yêu cầu quan trọng vì phiếu hỗ trợ có thể chứa thông tin nội bộ, lỗi hệ thống, tệp đính kèm và dữ liệu cá nhân. Hệ thống áp dụng nhiều lớp kiểm soát:
 
 - **Xác thực:** đăng nhập bằng email/mật khẩu; mật khẩu được hash bằng bcrypt (BCRYPT_ROUNDS=12); hỗ trợ ghi nhớ đăng nhập; đăng xuất hủy phiên và tái tạo CSRF token.
-- **Xác thực email:** các route nghiệp vụ yêu cầu middleware `verified`; người dùng có thể gửi lại email xác thực với giới hạn tần suất.
-- **Xác nhận mật khẩu:** trước khi đổi mật khẩu hoặc xóa tài khoản, người dùng phải nhập lại mật khẩu hiện tại.
+- **Đổi mật khẩu / xóa tài khoản:** biểu mẫu yêu cầu nhập mật khẩu hiện tại trước khi thực hiện.
 - **Giới hạn đăng nhập sai:** tối đa 5 lần thất bại theo cặp email/IP; vượt quá sẽ bị khóa tạm thời và thông báo thời gian còn lại.
 - **Chặn tài khoản bị vô hiệu hóa:** kiểm tra ngay sau khi đăng nhập và ở mọi request thông qua middleware `EnsureUserIsActive`.
 - **Phân quyền:** RBAC với 4 vai trò, 12 quyền; middleware `permission:...` cho route quản trị; policy cho hành động trên từng phiếu/tệp.
@@ -1430,7 +1428,7 @@ MAIL_FROM_ADDRESS="xuankhoi288@gmail.com"
 
 ### 3.3.1. Xây dựng sản phẩm
 
-Chức năng xác thực được xây dựng dựa trên Laravel Breeze (Blade) và được Việt hóa toàn bộ giao diện. Các route xác thực được tách riêng trong `routes/auth.php`, gồm đăng nhập, đăng ký, quên mật khẩu, đặt lại mật khẩu, xác thực email, xác nhận mật khẩu và đăng xuất.
+Chức năng xác thực được xây dựng dựa trên Laravel Breeze (Blade) và được Việt hóa toàn bộ giao diện. Các route xác thực được tách riêng trong `routes/auth.php`, gồm đăng nhập, đăng ký, quên mật khẩu, đặt lại mật khẩu và đăng xuất.
 
 Một phần khai báo route:
 
@@ -1447,10 +1445,6 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('verify-email', NhacXacThucEmailController::class)
-        ->name('verification.notice');
-    Route::get('confirm-password', [XacNhanMatKhauController::class, 'show'])
-        ->name('password.confirm');
     Route::put('password', [DoiMatKhauController::class, 'update'])->name('password.update');
     Route::post('logout', [PhienDangNhapController::class, 'destroy'])->name('logout');
 });
@@ -1558,7 +1552,7 @@ Giao diện đăng nhập và đăng ký sử dụng layout `guest`, bố cục 
 >
 > *Chèn ảnh chụp màn hình trang `/register` tại đây.*
 
-Các màn hình quên mật khẩu, đặt lại mật khẩu, xác nhận mật khẩu và xác thực email dùng cùng layout, có thông báo trạng thái và lỗi validation tiếng Việt. Trang hồ sơ cá nhân cho phép cập nhật họ tên/email, đổi mật khẩu và xóa tài khoản với xác nhận mật khẩu.
+Các màn hình quên mật khẩu và đặt lại mật khẩu dùng cùng layout, có thông báo trạng thái và lỗi validation tiếng Việt. Trang hồ sơ cá nhân cho phép cập nhật họ tên/email, đổi mật khẩu và xóa tài khoản; biểu mẫu yêu cầu nhập mật khẩu hiện tại.
 
 ### 3.3.3. Kiểm thử chức năng
 

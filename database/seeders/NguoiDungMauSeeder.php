@@ -86,7 +86,6 @@ class NguoiDungMauSeeder extends Seeder
                         'phong_ban_id' => $phongBans[$duLieu['phong_ban']] ?? null,
                         'vi_tri_id' => $viTris[$duLieu['vi_tri']] ?? null,
                         'dang_hoat_dong' => true,
-                        'email_verified_at' => now(),
                     ],
                 );
 

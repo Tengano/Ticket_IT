@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/tong-quan');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware('auth')->group(function () {
     Route::get('/tong-quan', [TongQuanController::class, 'index'])->name('tong-quan');
 
     // Phiếu yêu cầu (người yêu cầu + kỹ thuật viên + trưởng nhóm + quản trị)
@@ -30,7 +30,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ]);
 
     Route::post('phieu-yeu-cau/{ticket}/binh-luan', [BinhLuanPhieuController::class, 'store'])->name('phieu.binh-luan.store');
-    Route::post('phieu-yeu-cau/{ticket}/tep-dinh-kem', [TepDinhKemPhieuController::class, 'store'])->name('phieu.tep.store');
     Route::get('phieu-yeu-cau/{ticket}/tep-dinh-kem/{attachment}/tai', [TepDinhKemPhieuController::class, 'download'])->name('phieu.tep.tai');
     Route::post('phieu-yeu-cau/{ticket}/dong', [PhieuYeuCauController::class, 'close'])->name('phieu.dong');
     Route::post('phieu-yeu-cau/{ticket}/mo-lai', [PhieuYeuCauController::class, 'reopen'])->name('phieu.mo-lai');

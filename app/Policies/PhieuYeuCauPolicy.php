@@ -16,11 +16,6 @@ class PhieuYeuCauPolicy
         return $user->isAdmin() ? true : null;
     }
 
-    public function viewAny(NguoiDung $user): bool
-    {
-        return $user->can('ticket.view.own') || $user->can('ticket.view.all');
-    }
-
     public function view(NguoiDung $user, PhieuYeuCau $ticket): bool
     {
         return $ticket->isVisibleTo($user);

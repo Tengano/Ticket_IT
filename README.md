@@ -13,13 +13,13 @@ quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
 
 ## Tính năng
 
-### 🔐 Xác thực & phân quyền
-- Đăng nhập, đăng ký, quên/đặt lại mật khẩu, xác nhận mật khẩu — giao diện tiếng Việt.
+### Xác thực & phân quyền
+- Đăng nhập, đăng ký, quên/đặt lại mật khẩu — giao diện tiếng Việt.
 - 4 vai trò: **Người yêu cầu (requester)**, **Kỹ thuật viên (agent)**, **Trưởng nhóm IT (lead)**, **Quản trị (admin)**.
 - Phân quyền theo quyền + policy: xem/sửa/đóng/phân công phiếu, ghi chú nội bộ, tải tệp, quản trị người dùng/danh mục.
 - Chặn tài khoản bị vô hiệu hoá (middleware + kiểm tra khi đăng nhập).
 
-### 🎫 Phiếu yêu cầu & vòng đời
+### Phiếu yêu cầu & vòng đời
 - Tạo phiếu với tiêu đề, mô tả, danh mục 2 cấp, mức ảnh hưởng, độ khẩn cấp, phòng ban, vị trí, tệp đính kèm.
 - Danh sách phiếu có tìm kiếm, lọc theo trạng thái/ưu tiên/danh mục/nhóm/người phụ trách, phân trang.
 - Trang chi tiết: mô tả, tệp đính kèm, dòng thời gian hoạt động, bình luận công khai, **ghi chú nội bộ**,
@@ -28,12 +28,12 @@ quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
 - Máy trạng thái 8 bước: `moi → da_phan_cong → dang_xu_ly → cho_nguoi_dung / cho_nha_cung_cap → da_giai_quyet → da_dong → mo_lai`.
 - Ghi nhận `su_kien_phieu` và `lich_su_trang_thai` cho mọi thay đổi.
 
-### 🗂️ Quản trị & danh mục nền
+### Quản trị & danh mục nền
 - CRUD người dùng, bật/tắt tài khoản, gán vai trò, phòng ban, vị trí, nhóm xử lý.
 - CRUD phòng ban, vị trí, nhóm xử lý (trưởng nhóm/thành viên/định mức).
 - Dữ liệu mẫu: 5 phòng ban, 5 vị trí, 5 nhóm xử lý, 8 danh mục cha + 22 danh mục con, 7 người dùng, 7 phiếu demo.
 
-### 🔔 Thông báo & trải nghiệm
+### Thông báo & trải nghiệm
 - Chuông thông báo trong ứng dụng (dropdown + trang quản lý, đánh dấu đã đọc) và email qua Mailpit SMTP.
 - Tổng quan theo vai trò: phiếu đang mở, chưa phân công, được giao cho tôi, P1, phiếu gần đây, hàng đợi chưa phân công.
 - Sidebar + topbar + breadcrumb, responsive, Tailwind CSS 4 + Alpine.js.
@@ -41,7 +41,7 @@ quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
 
 ---
 
-## 🧱 Công nghệ sử dụng
+## Công nghệ sử dụng
 
 | Thành phần | Phiên bản / ghi chú |
 |---|---|
@@ -54,10 +54,9 @@ quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
 | Hàng đợi / cache / phiên | Driver `database` |
 | Email dev | Mailpit (`127.0.0.1:1025`, UI `:8025`) |
 
-
 ---
 
-## 🗄️ Cấu trúc cơ sở dữ liệu (tiếng Việt)
+## Cấu trúc cơ sở dữ liệu (tiếng Việt)
 
 | Bảng | Cột chính | Ý nghĩa |
 |---|---|---|
@@ -74,13 +73,9 @@ quản trị viên cấu hình vai trò, nhóm xử lý và danh mục nền.
 | `lich_su_trang_thai` | phieu_yeu_cau_id, trang_thai_truoc, trang_thai_sau, bat_dau_luc, ket_thuc_luc | Lịch sử trạng thái |
 | `nguoi_theo_doi` | phieu_yeu_cau_id, nguoi_dung_id | Người theo dõi phiếu |
 
-Giá trị trạng thái lưu trong CSDL cũng là tiếng Việt không dấu:
-`moi`, `da_phan_cong`, `dang_xu_ly`, `cho_nguoi_dung`, `cho_nha_cung_cap`, `da_giai_quyet`, `da_dong`, `mo_lai`;
-loại bình luận: `cong_khai`, `noi_bo`.
-
 ---
 
-## 📁 Cấu trúc mã nguồn
+## Cấu trúc mã nguồn
 
 ```
 app/
@@ -93,7 +88,7 @@ app/
 │   ├── Middleware/     EnsureUserIsActive
 │   └── Requests/       LuuPhieuYeuCauRequest, CapNhatPhieuYeuCauRequest, LuuBinhLuanRequest, ...
 ├── Models/             NguoiDung, PhongBan, ViTri, NhomXuLy, DanhMuc, PhieuYeuCau,
-│                       BinhLuanPhieu, TepDinhKem, SuKienPhieu, LichSuTrangThai, NguoiTheoDoi
+│                       BinhLuanPhieu, TepDinhKem, SuKienPhieu, LichSuTrangThai
 ├── Notifications/      ThongBaoPhieu
 ├── Policies/           PhieuYeuCauPolicy, TepDinhKemPolicy
 └── Services/Phieu/     DichVuPhieuYeuCau, DichVuTepDinhKem, DichVuThongBaoPhieu
@@ -104,20 +99,16 @@ resources/views/
 ├── ho-so/              edit + partials
 ├── thong-bao/          index
 ├── tong-quan.blade.php
-├── auth/               dang-nhap, dang-ky, quen-mat-khau, dat-lai-mat-khau, xac-nhan-mat-khau, xac-thuc-email
+├── auth/               dang-nhap, dang-ky, quen-mat-khau, dat-lai-mat-khau
 └── layouts/            app, guest
 
 database/migrations/    tao_bang_nguoi_dung, tao_bang_to_chuc, tao_bang_nhom_xu_ly,
                         tao_bang_danh_muc, tao_bang_phieu_yeu_cau
 ```
 
-Tên hàm, biến và quan hệ trong Eloquent vẫn giữ tiếng Anh (`$phieu->requester`, `statusHistories()`...)
-theo quy ước của Laravel; phần hiển thị và dữ liệu đều là tiếng Việt.
-
-
 ---
 
-## ⚙️ Yêu cầu hệ thống
+## Yêu cầu hệ thống
 
 | Thành phần | Yêu cầu tối thiểu |
 |---|---|
@@ -130,7 +121,7 @@ theo quy ước của Laravel; phần hiển thị và dữ liệu đều là ti
 
 ---
 
-## 🚀 Cài đặt
+## Cài đặt
 
 ```bash
 composer install
@@ -172,7 +163,7 @@ Mở `http://127.0.0.1:8000` (hoặc `http://ticketit.test` nếu dùng Laragon 
 
 ---
 
-## 🔑 Tài khoản demo
+## Tài khoản demo
 
 Mật khẩu chung: **`11111111`**
 
@@ -190,7 +181,7 @@ Tài khoản tạo qua trang **Đăng ký** mặc định nhận vai trò `reque
 
 ---
 
-## 🧹 Chất lượng mã nguồn
+## Chất lượng mã nguồn
 
 ```bash
 vendor/bin/pint           # định dạng mã nguồn theo chuẩn Laravel

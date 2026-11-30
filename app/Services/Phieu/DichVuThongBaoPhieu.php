@@ -75,19 +75,6 @@ class DichVuThongBaoPhieu
         );
     }
 
-    public function attachmentAdded(PhieuYeuCau $ticket, NguoiDung $actor, string $fileName): void
-    {
-        $recipients = collect([$ticket->requester, $ticket->assignee])->merge($this->teamStaff($ticket));
-
-        $this->send(
-            $recipients->filter(fn (?NguoiDung $user) => $user !== null),
-            $ticket,
-            'Tệp đính kèm mới',
-            "{$actor->ten} đã đính kèm tệp \"{$fileName}\".",
-            $actor->id,
-        );
-    }
-
     /**
      * @return Collection<int, NguoiDung>
      */

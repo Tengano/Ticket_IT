@@ -50,31 +50,6 @@ enum UuTienPhieu: string
         };
     }
 
-    public function firstResponseTargetMinutes(): int
-    {
-        return match ($this) {
-            self::P1 => 15,
-            self::P2 => 30,
-            self::P3 => 120,
-            self::P4 => 480,
-        };
-    }
-
-    public function resolutionTargetMinutes(): int
-    {
-        return match ($this) {
-            self::P1 => 120,
-            self::P2 => 240,
-            self::P3 => 480,
-            self::P4 => 1440,
-        };
-    }
-
-    public function isCritical(): bool
-    {
-        return $this === self::P1;
-    }
-
     /**
      * @return array<string, string>
      */

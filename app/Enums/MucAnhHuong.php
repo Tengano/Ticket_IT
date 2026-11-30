@@ -17,15 +17,6 @@ enum MucAnhHuong: int
         };
     }
 
-    public function tenNgan(): string
-    {
-        return match ($this) {
-            self::Thap => 'Thấp',
-            self::TrungBinh => 'Trung bình',
-            self::Cao => 'Cao',
-        };
-    }
-
     /**
      * @return array<string, string>
      */

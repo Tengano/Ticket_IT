@@ -75,11 +75,6 @@ enum TrangThaiPhieu: string
         return $this === self::DaDong;
     }
 
-    public function requiresAssignee(): bool
-    {
-        return in_array($this, [self::DaPhanCong, self::DangXuLy, self::ChoNguoiDung, self::ChoNhaCungCap, self::DaGiaiQuyet], true);
-    }
-
     /**
      * @return array<string, string>
      */
